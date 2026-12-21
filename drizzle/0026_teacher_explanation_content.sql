@@ -1,0 +1,13 @@
+CREATE TABLE teacher_contents (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  grade INTEGER NOT NULL,
+  unit_id INTEGER NOT NULL,
+  lesson_idx INTEGER NOT NULL DEFAULT 1,
+  body TEXT NOT NULL DEFAULT '',
+  link_url TEXT NOT NULL DEFAULT '',
+  file_blob_key TEXT NOT NULL DEFAULT '',
+  file_name TEXT NOT NULL DEFAULT '',
+  file_mime TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL DEFAULT 0
+);

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Mode pre-paint: apply the saved dark/light choice before the
+         app bundle loads, so there is never a flash of the other mode.
+         The platform's colors themselves are fixed (no color-grade
+         switcher exists); only dark/light is a user choice. Light is
+         the default face again (Mai, 2026-12-13 — back to the shape
+         before the last two edits); key v5 so a dark choice saved
+         under the picture edit's v4 does not hide it. -->
+    <script>
+      try {
+        if (localStorage.getItem("mdrwsk-mode-v5") === "dark") document.documentElement.dataset.mode = "dark";
+      } catch (e) { /* storage blocked: the light cream/gold royal palette applies */ }
+    </script>
+    <style>
+      html { background: #fbf8ec; }
+      html[data-mode="dark"] { background: #071331; }
+    </style>
+    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
+         lives outside the space's routes and fails auth. -->
+    <link rel="icon" href="data:," />
+    <title>أكاديمية ICT</title>
+    <script src="./src/main.tsx" type="module"></script>
+  </head>
+  <body>
+    <div
+      data-generated-space-root=""
+    ></div>
+  </body>
+</html>

@@ -1,0 +1,3781 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&family=El+Messiri:wght@600;700&family=IBM+Plex+Mono:wght@500;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-body: "Tajawal", "Cairo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Luxury emerald theme (Mai's request, 2026-12-12: «تظبط الالوان
+   منصة تبقا افخم من كده ولغى لون كحلى ويكون فى خلفية متحركة فى كل
+   واجهات خلف الكلام»): the navy is abolished ENTIRELY — every navy /
+   dark-blue surface across the platform (theme tokens, entry, student,
+   teacher, parent, teacher-content, games arena, 3D lab, podcast,
+   code studio, robot, memo and bridge-email templates) is now a deep
+   emerald-charcoal. The luxury palette: emerald-black base
+   #070d1d → #0c1d40 → #1c3d5c, champagne gold #E8B93E / #F59E0B,
+   ivory text #f4f8ff, warm ivory-gray secondary text, mint/emerald
+   accents — over a LIVING animated backdrop (slowly panning gradient,
+   drifting gold/emerald/copper aurora orbs, a faint gold grid with
+   light particles, and the fixed Three.js network/shapes layer in
+   fx.tsx) that sits behind the text on EVERY interface. Cards are
+   translucent emerald glass with backdrop blur, dense enough that
+   text stays at full contrast while the motion glows through.
+   VISUAL ONLY — no layout order, structure, logic, or linking changed. */
+:root {
+  color-scheme: dark;
+  /* Mai, 2026-12-12 evening («متغيرش الكحلى خليه زاى مكان في المنصه
+     وضيف بلور شفاف زاى اللى معموله في الصوره»): the navy stays
+     EXACTLY as it was in the platform (#070d1d → #0c1d40 → steel
+     #1c3d5c → teal #123830) — NOT lightened. The transparent blur
+     added from her photo was CANCELLED entirely (Mai, 2026-12-12
+     night: «إلغاء البلور الشفاف»): every card/panel surface is now
+     SOLID opaque navy (white/cream in light mode) with no
+     backdrop blur anywhere — the animated background still moves
+     behind every interface, it just no longer shows through the
+     cards. */
+  --bg: #070d1d;
+  --bg2: #0c1d40;
+  --surface: #0c1d40;
+  --surface2: #1c3d5c;
+  --text: #f7faff;
+  --dim: #dbe7f7;
+  --border: rgba(251, 191, 36, 0.42);
+  /* THE platform palette — Mai's photo sampled: navy-blue base
+     (#070d1d → #0c1d40 → steel #1c3d5c → teal-green #123830), a
+     glowing GOLDEN network mesh/grid (#F59E0B / #FBBF24 lines and
+     nodes) with its warm corner glow, and SKY-blue #38BDF8 / teal
+     ambient halos, blended into the one animated background and its
+     elements — they are NOT switchable themes and there are no color
+     buttons. The only appearance choice is dark/light (data-mode). */
+  --bg-1: #070d1d;
+  --bg-2: #0c1d40;
+  --bg-3: #1c3d5c;
+  --orb-1: rgba(245, 190, 70, 0.44);
+  --orb-2: rgba(80, 170, 240, 0.40);
+  --orb-3: rgba(230, 175, 75, 0.28);
+  --orb-4: rgba(45, 180, 145, 0.32);
+  --orb-5: rgba(120, 125, 235, 0.28);
+  --dot-1: rgba(140, 205, 255, 0.5);
+  --dot-2: rgba(251, 191, 36, 0.46);
+  --grid-line: rgba(251, 191, 36, 0.18);
+  --glow-1: rgba(245, 158, 11, 0.15);
+  --glow-2: rgba(56, 150, 220, 0.16);
+  --glow-3: rgba(245, 158, 11, 0.09);
+  --glass-hi: #1c3d5c;
+  --glass-lo: #0a1836;
+  --accent: #eba206;
+  --on-accent: #17335f;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --gold: #f5b301;
+  --gold-deep: #b45309;
+  --sky: #4fc3f7;
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.15);
+  --green: #34d399;
+  --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.14);
+  --radius: 28px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+/* Light mode (Mai's addition, 2026-12-08): a calm, eye-comfortable
+   light palette switched on <html data-mode="light"> by the header
+   toggle and persisted in localStorage. The SAME animated background
+   keeps drifting (soft pastel orbs, faint grid and dots), the glass
+   cards turn to frosted white glass with hairline borders, and text
+   flips to deep slate — every workflow, sequence and link is
+   untouched. The light palette carries the same three platform
+   grades as soft pastel tints (warm gray base, petrol-sky and mauve
+   lights) — fixed colors, never switchable. */
+html[data-mode="light"] {
+  color-scheme: light;
+  /* Reference-photo palette, exactly as specified: cream #FBF8EC,
+     golden yellow #F3D57A, light turquoise #A8E6DA and light blue
+     #C5D9F0 in the backdrop; deep navy #0B1B3F headings/body text;
+     blue-gray #5A6B8C secondary text; gold-gradient primary buttons
+     (#FBD766 → #EBA206, navy label); blue-gradient logo/icon
+     (#4FC3F7 → #3A3F9E); translucent white glass cards with large
+     rounded corners and a soft shadow; thin blue-gray grid lines
+     with dark-gold dots at light opacity; thin gold top line
+     #F5B301 (html::before below). */
+  --bg: #fbf8ec;
+  --bg2: #f6ecd2;
+  --surface: #ffffff;
+  --surface2: #fdf6e0;
+  --text: #17335f;
+  --dim: #5a6b8c;
+  --border: rgba(90, 107, 140, 0.24);
+  --accent: #eba206;
+  --on-accent: #17335f;
+  --accent-soft: rgba(245, 179, 1, 0.16);
+  --gold: #9a6b00;
+  --gold-deep: #b97e04;
+  --amber: #9a6b00;
+  --amber-soft: rgba(245, 179, 1, 0.16);
+  --sky: #2563eb;
+  --green: #047857;
+  --red: #dc2626;
+  --red-soft: rgba(220, 38, 38, 0.1);
+  --bg-1: #fbf8ec;
+  --bg-2: #f3d57a;
+  --bg-3: #a8e6da;
+  --orb-1: rgba(243, 213, 122, 0.3);
+  --orb-2: rgba(197, 217, 240, 0.32);
+  --orb-3: rgba(168, 230, 218, 0.3);
+  --orb-4: rgba(251, 248, 236, 0.35);
+  --orb-5: rgba(79, 195, 247, 0.12);
+  --dot-1: rgba(90, 107, 140, 0.5);
+  --dot-2: rgba(154, 107, 0, 0.6);
+  --grid-line: rgba(90, 107, 140, 0.17);
+  --glow-1: rgba(243, 213, 122, 0.35);
+  --glow-2: rgba(197, 217, 240, 0.35);
+  --glow-3: rgba(168, 230, 218, 0.3);
+  --glass-hi: #ffffff;
+  --glass-lo: #fbf3dc;
+}
+/* Light-mode readability fixes for the few surfaces that hardcode
+   dark-theme whites: headings follow the flipped --text token, the
+   entry pills/checkmarks turn dark, and glass shadows soften so the
+   frosted cards float gently instead of looming. */
+html[data-mode="light"] h1,
+html[data-mode="light"] h2,
+html[data-mode="light"] h3,
+html[data-mode="light"] .font-display {
+  color: var(--text);
+}
+html[data-mode="light"] .pill-v,
+html[data-mode="light"] .check-pill {
+  color: var(--text);
+  border-color: rgba(18, 32, 54, 0.2);
+  box-shadow: 0 8px 20px rgba(18, 32, 54, 0.1);
+}
+/* Full-screen exam veil: translucent backdrop (blurred), so the
+   living background glows behind the exam text too while questions
+   stay at full contrast. */
+.exam-veil {
+  background: var(--bg);
+}
+
+html[data-mode="light"] .glass,
+html[data-mode="light"] .panel-v,
+html[data-mode="light"] .pick-card {
+  background: linear-gradient(180deg, var(--glass-hi) 0%, var(--glass-lo) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 14px 36px rgba(11, 27, 63, 0.1),
+    0 3px 10px rgba(11, 27, 63, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+html[data-mode="light"] .pick-card:hover,
+html[data-mode="light"] .pick-card:focus-visible {
+  border-color: rgba(245, 179, 1, 0.65);
+  box-shadow:
+    0 18px 40px rgba(11, 27, 63, 0.14),
+    0 0 18px rgba(245, 179, 1, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+html[data-mode="light"] .pill-v,
+html[data-mode="light"] .check-pill {
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.8);
+}
+html[data-mode="light"] .bg-white\/5 { background-color: rgba(255, 255, 255, 0.55); }
+/* Inputs and tab containers hardcoded as translucent black for the
+   dark theme become white glass on the pale backdrop, with the
+   photo's blue-gray hairline borders. Stronger black overlays
+   (veils/modals) are left untouched. */
+html[data-mode="light"] .bg-black\/20,
+html[data-mode="light"] .bg-black\/25,
+html[data-mode="light"] .bg-black\/30 { background-color: rgba(255, 255, 255, 0.65); }
+html[data-mode="light"] .border-white\/10,
+html[data-mode="light"] .border-white\/12,
+html[data-mode="light"] .border-white\/15,
+html[data-mode="light"] .border-white\/20,
+html[data-mode="light"] .border-white\/25 { border-color: rgba(90, 107, 140, 0.28); }
+html[data-mode="light"] .digit-box { background: rgba(255, 255, 255, 0.75); }
+html[data-mode="light"] .panel-v {
+  box-shadow:
+    0 18px 44px rgba(18, 32, 54, 0.14),
+    0 4px 14px rgba(18, 32, 54, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+html[data-mode="light"] .neon-glass {
+  box-shadow:
+    0 12px 32px rgba(18, 32, 54, 0.12),
+    0 0 22px rgba(245, 179, 1, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+/* Light mode keeps the SAME animated 3D background alive and clearly
+   visible (Mai's confirmation, 2026-12-08): the scene's pastel gold /
+   sky / teal shapes are deepened and saturated by this filter only in
+   light mode, so the network, cubes, rings and glyphs stay present
+   behind every screen instead of washing out on the pale backdrop.
+   The dark/light toggle itself lives in the header and persists. */
+html[data-mode="light"] body {
+  /* The reference photo's backdrop, at the photo's own strength:
+     golden yellow #F3D57A glowing at the top, light blue #C5D9F0
+     down one side, light turquoise #A8E6DA rising from the bottom,
+     cream #FBF8EC through the middle — one smooth four-color blend
+     behind every interface, still slowly panning (luxePan). */
+  background:
+    radial-gradient(62% 52% at 90% -4%, #f3d57a 0%, rgba(243, 213, 122, 0) 72%),
+    radial-gradient(58% 62% at -4% 28%, #c5d9f0 0%, rgba(197, 217, 240, 0) 72%),
+    radial-gradient(68% 58% at 50% 110%, #a8e6da 0%, rgba(168, 230, 218, 0) 74%),
+    linear-gradient(140deg, #c5d9f0 0%, #fbf8ec 36%, #f3d57a 68%, #a8e6da 100%);
+  background-size: 190% 190%;
+  background-attachment: fixed;
+  animation: luxePan 26s ease-in-out infinite alternate;
+}
+/* The network decoration is drawn in the photo's own colors (thin
+   blue-gray lines, dark-gold nodes — fx.tsx); on the pale backdrop
+   it stays at light opacity, and on the dark backdrop the same
+   drawing is lifted so it still glows. */
+/* The SDK root paints background: var(--bg) over the body, which
+   hid the four-color backdrop (and the orb/grid layers) behind a
+   flat cream slab — the reason the photo palette "wasn't applied".
+   Transparent root lets the animated backdrop show on every screen. */
+html .hatch-space-root[data-hatch-space-root] {
+  background: transparent;
+}
+html[data-mode="light"] .bg3d-canvas {
+  filter: none;
+  opacity: 0.92;
+}
+.bg3d-canvas {
+  filter: brightness(1.75) saturate(1.35);
+}
+
+/* Thin gold line across the very top (reference photo). */
+html::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #f5b301;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* The entry screen's decorative code-editor card keeps its syntax
+   colors in dark mode; on the frosted-white light glass they deepen
+   so the mock code stays readable. */
+html[data-mode="light"] .panel-v .text-\[\#eef4fc\] { color: #24405e; }
+html[data-mode="light"] .panel-v .text-sky-300 { color: #0f766e; }
+html[data-mode="light"] .panel-v .text-violet-300 { color: #6d28d9; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  /* Animated luxury backdrop (Mai's request): the base is a deep
+     gradient whose stops come from the platform's fixed palette
+     (--bg-1/--bg-2: charcoal blended with petrol and mauve); the motion itself lives
+     on the two fixed pseudo layers below (glowing orbs + faint tech
+     grid/dots), so content, cards and every workflow stay exactly as
+     they were. */
+  background: linear-gradient(155deg, var(--bg-2) 0%, var(--bg-1) 30%, #12294d 52%, #1c3d5c 78%, #123830 100%);
+  background-size: 230% 230%;
+  background-attachment: fixed;
+  animation: luxePan 24s ease-in-out infinite alternate;
+  min-height: 100vh;
+}
+
+@keyframes luxePan {
+  0% { background-position: 0% 18%; }
+  50% { background-position: 62% 55%; }
+  100% { background-position: 100% 82%; }
+}
+
+/* Layer 1 — Aurora orbs: soft champagne-gold, emerald, mint and copper
+   light masses drifting and breathing continuously behind the text on
+   every interface (44s ease-in-out alternate, transform/opacity only
+   = GPU-friendly). Fixed, behind everything (z-index:-2), never
+   intercepts touches. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -18%;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(880px 600px at 82% 6%, var(--orb-1), transparent 65%),
+    radial-gradient(1080px 760px at 8% 10%, var(--orb-2), transparent 60%),
+    radial-gradient(940px 660px at 94% 66%, var(--orb-3), transparent 62%),
+    radial-gradient(760px 540px at 28% 92%, var(--orb-4), transparent 65%),
+    radial-gradient(640px 440px at 58% 38%, var(--orb-5), transparent 65%);
+  animation: orbDrift 30s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+@keyframes orbDrift {
+  0% { transform: translate3d(-4.5%, -2.5%, 0) rotate(-1.6deg) scale(1); opacity: 0.92; }
+  50% { transform: translate3d(2.5%, 3.2%, 0) rotate(1deg) scale(1.12); opacity: 1; }
+  100% { transform: translate3d(5%, -1.8%, 0) rotate(2deg) scale(1.06); opacity: 0.72; }
+}
+
+/* Layer 2 — a very faint tech grid plus dim light particles (sky and
+   gold dots on two offset dot-grids) sliding calmly for an ICT /
+   programming feel. The tile sizes divide the drift distance so the
+   64s linear loop is perfectly seamless — no jump, ever. Kept at low
+   opacity so it can never compete with text or buttons. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(115deg, transparent 42%, rgba(232, 185, 62, 0.055) 50%, transparent 58%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--dot-1) 1.2px, transparent 2px),
+    radial-gradient(var(--dot-2) 1.2px, transparent 2px);
+  background-size: 260% 260%, 56px 56px, 56px 56px, 132px 132px, 198px 198px;
+  background-position: 120% 0, 0 0, 0 0, 22px 34px, 74px 96px;
+  opacity: 0.95;
+  animation: gridDrift 42s linear infinite;
+  will-change: background-position;
+}
+@keyframes gridDrift {
+  from { background-position: 120% 0, 0 0, 0 0, 22px 34px, 74px 96px; }
+  to { background-position: -160% 0, 56px 56px, 56px 56px, 154px 166px, 272px 294px; }
+}
+
+/* Reduced motion: the backdrop becomes completely still — same deep
+   gradient, orbs and grid, zero movement. */
+@media (prefers-reduced-motion: reduce) {
+  body, body::before, body::after { animation: none; }
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  color: var(--text);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+}
+
+/* Code studio (shared by every code editor): the mirror <pre> and the
+   transparent <textarea> stacked on top of it MUST share identical font
+   metrics and padding, or the highlighted text and the caret drift
+   apart. .code-body sets the metrics; .code-layer is applied to both
+   layers; the textarea keeps its text transparent and shows only the
+   caret, so the student reads the highlighted mirror underneath. */
+.code-body {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+.code-layer {
+  font: inherit;
+  letter-spacing: 0;
+  tab-size: 2;
+  white-space: pre;
+  padding: 12px 14px;
+  margin: 0;
+}
+.code-input {
+  caret-color: #fbbf24;
+}
+.code-input::selection {
+  background: rgba(245, 158, 11, 0.32);
+}
+/* Syntax token palette (GitHub-dark inspired, calm on deep emerald). */
+.tk-tag { color: #7ee787; }
+.tk-attr { color: #6ee7b7; }
+.tk-str { color: #a7f3d0; }
+.tk-com { color: #7e93a8; font-style: italic; }
+.tk-kw { color: #ff7b72; }
+.tk-num { color: #ffa657; }
+.tk-fn { color: #d2a8ff; }
+.tk-bi { color: #ffa657; }
+.tk-prop { color: #6ee7b7; }
+.tk-sel { color: #7ee787; }
+.tk-pn { color: #9db4c9; }
+
+/* Glassmorphism panel: translucent dark glass with a light blur, a
+   thin 1px semi-lit rim and a soft depth shadow — the platform
+   theme's card/sidebar treatment, applied to the main framed
+   surfaces on every screen. */
+.glass {
+  /* Transparent blurred glass (Mai's photo): a light navy tint at
+     low alpha over a strong backdrop blur, so the animated golden
+     network and aurora behind show through softened, plus a slow
+     light sheen drifting across the card itself (glassSheen moves
+     the highlight band). Text stays at full contrast on the tint. */
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(155deg, var(--glass-hi) 0%, var(--glass-lo) 70%, var(--glass-hi) 130%);
+  background-size: 160% 160%, 220% 220%;
+  animation: glassSheen 10s ease-in-out infinite alternate;
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  box-shadow:
+    0 14px 36px rgba(6, 16, 38, 0.38),
+    0 0 22px rgba(251, 191, 36, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+@keyframes glassSheen {
+  from { background-position: 0% 0%, 0% 0%; }
+  to { background-position: 65% 30%, 85% 70%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass, .panel-v, .pick-card { animation: none; }
+}
+
+
+/* Transparent blur ON LESSON TITLES & LESSON LISTS (Mai,
+   2026-12-12 evening — «يبقى البلور شفاف دا على عناوين او قوائم
+   دروس»): lesson/unit titles, the lesson-parts list, the units
+   list and the map islands' lesson steps sit on this frosted
+   navy glass — the platform's own navy (#070d1d → #0c1d40) at
+   low alpha over a strong backdrop blur, thin gold rim, so the
+   animated golden network glows through blurred behind the
+   lesson names exactly like her photo. .blur-chip adds only the
+   backdrop blur to chips that already carry their own tint. */
+.lesson-blur {
+  background: linear-gradient(155deg, var(--glass-hi) 0%, var(--glass-lo) 75%, var(--glass-hi) 135%);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow:
+    0 10px 28px rgba(3, 8, 20, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+html[data-mode="light"] .lesson-blur {
+  background: linear-gradient(180deg, var(--glass-hi) 0%, var(--glass-lo) 100%);
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 10px 28px rgba(11, 27, 63, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Highlighted panel: the same glass with a warm gold rim (selected /
+   active cards). Soft rim light only — no heavy glow, no neon. */
+.neon-glass {
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  box-shadow:
+    0 12px 32px rgba(3, 8, 20, 0.45),
+    0 0 24px rgba(251, 191, 36, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Standalone glass panel (same treatment as .glass, for surfaces that
+   never carried the glass class): a touch more blur and a deeper,
+   more balanced shadow so panels float calmly over the deep-emerald
+   backdrop (#070d1d → #0c1d40 → #12294d). */
+.panel-v {
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(155deg, var(--glass-hi) 0%, var(--glass-lo) 70%, var(--glass-hi) 130%);
+  background-size: 160% 160%, 220% 220%;
+  animation: glassSheen 12s ease-in-out infinite alternate;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  box-shadow:
+    0 18px 44px rgba(3, 8, 20, 0.5),
+    0 4px 14px rgba(3, 8, 20, 0.35),
+    0 0 20px rgba(45, 212, 191, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* The blue brain/network tile: a blue→sky gradient rounded square with
+   a soft blue glow (entry hero + login-card header). */
+.brain-tile {
+  background: linear-gradient(140deg, #4fc3f7 0%, #3a3f9e 100%);
+  box-shadow:
+    0 0 44px rgba(56, 150, 240, 0.5),
+    0 18px 34px rgba(0, 0, 0, 0.5),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -10px 20px rgba(10, 10, 60, 0.35);
+}
+
+/* Floating feature pill on the entry hero (glass chip, thin border). */
+.pill-v {
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.30);
+  background: var(--glass-lo);
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #e8f0fa;
+  box-shadow: 0 8px 20px rgba(3, 8, 20, 0.4);
+  white-space: nowrap;
+}
+
+/* Checkmark pill under the entry headline. */
+.check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.26);
+  background: var(--glass-lo);
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #e8f0fa;
+}
+
+/* Selection card (roles / grade / track on the entry screen): glassy
+   dark choice cards with a colored icon tile; the gold rim lights up
+   softly on hover/focus. */
+.pick-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: linear-gradient(155deg, var(--glass-hi) 0%, var(--glass-lo) 75%, var(--glass-hi) 135%);
+  background-size: 220% 220%;
+  animation: glassSheen 11s ease-in-out infinite alternate;
+  box-shadow: 0 8px 22px rgba(3, 8, 20, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.pick-card:hover, .pick-card:focus-visible {
+  border-color: rgba(245, 158, 11, 0.75);
+  background: var(--glass-hi);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(3, 8, 20, 0.48), 0 0 20px rgba(245, 158, 11, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.pick-card:active { transform: translateY(-1px); }
+
+/* Colored halo AROUND each square box/button only (Mai,
+   2026-12-12 evening — «حوالين كل مربع في الزراير دول بس لون
+   حوالين الزراير مش الزرار نفسه»): a gold ring + soft outer glow
+   sits OUTSIDE the selection squares (roles/grade/track) and the
+   lesson title/list boxes; the buttons' own fill, text and blur
+   are untouched. */
+.pick-card,
+.lesson-blur {
+  box-shadow:
+    0 0 0 2px rgba(245, 179, 1, 0.55),
+    0 0 22px rgba(245, 179, 1, 0.38),
+    0 0 44px rgba(45, 212, 191, 0.16),
+    0 10px 28px rgba(3, 8, 20, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+html[data-mode="light"] .pick-card,
+html[data-mode="light"] .lesson-blur {
+  box-shadow:
+    0 0 0 2px rgba(235, 162, 6, 0.6),
+    0 0 22px rgba(245, 179, 1, 0.45),
+    0 0 44px rgba(42, 157, 143, 0.2),
+    0 10px 28px rgba(11, 27, 63, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.pick-card:hover, .pick-card:focus-visible {
+  box-shadow:
+    0 0 0 2px rgba(245, 179, 1, 0.85),
+    0 0 30px rgba(245, 179, 1, 0.55),
+    0 0 54px rgba(45, 212, 191, 0.22),
+    0 16px 32px rgba(3, 8, 20, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pick-card:hover, .pick-card:focus-visible, .pick-card:active { transform: none; }
+}
+.pick-ic {
+  display: flex;
+  height: 48px;
+  width: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-size: 24px;
+  font-weight: 900;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Floating cards: the hero boxes gently bob as if hovering (the entry
+   login box, the current-lesson card), and .lift cards rise a little
+   with a soft rim light on hover-capable screens. */
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.float-card { animation: floatCard 7s ease-in-out infinite; will-change: transform; }
+.lift { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+    border-color: rgba(245, 158, 11, 0.45);
+    box-shadow:
+      0 18px 38px rgba(3, 8, 20, 0.5),
+      0 0 20px rgba(245, 158, 11, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-card { animation: none; }
+  .lift { transition: none; }
+}
+.depth-3d {
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.35),
+    0 12px 24px rgba(0, 0, 0, 0.42),
+    0 26px 52px rgba(3, 8, 20, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.tilt-el {
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+.icon-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(140deg, #4fc3f7 0%, #3a3f9e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Prominent warm-gold call-to-action (#F59E0B) with a soft glow that
+   deepens gently on hover. */
+.btn-gold {
+  background: linear-gradient(180deg, #fbd766 0%, #eba206 100%);
+  color: #17335f;
+  font-weight: 800;
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.35),
+    0 10px 24px rgba(245, 158, 11, 0.32),
+    0 18px 38px rgba(3, 8, 20, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 6px rgba(146, 64, 14, 0.45);
+  border: 1px solid rgba(255, 213, 128, 0.65);
+  transform: translateY(0);
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+  /* Sheen host: a light sweep crosses the button on hover (::after). */
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 42%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-240%) skewX(-18deg);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.btn-gold:hover::after { transform: translateX(340%) skewX(-18deg); }
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold::after { display: none; }
+}
+.btn-gold:active { transform: translateY(2px); }
+.btn-gold:hover {
+  filter: brightness(1.07);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.35),
+    0 12px 30px rgba(245, 158, 11, 0.48),
+    0 0 26px rgba(245, 158, 11, 0.28),
+    0 18px 38px rgba(3, 8, 20, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -3px 6px rgba(146, 64, 14, 0.45);
+}
+.btn-gold:disabled { opacity: 0.55; }
+html[data-mode="light"] .btn-gold {
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 8px 22px rgba(235, 162, 6, 0.38),
+    0 3px 8px rgba(11, 27, 63, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+html[data-mode="light"] .btn-gold:hover {
+  box-shadow:
+    0 12px 28px rgba(235, 162, 6, 0.48),
+    0 4px 10px rgba(11, 27, 63, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Highlighter mark like a student's marker on the book */
+.hl {
+  background: linear-gradient(transparent 52%, rgba(245, 158, 11, 0.5) 52%, rgba(245, 158, 11, 0.5) 92%, transparent 92%);
+  padding: 0 2px;
+}
+
+/* Winding journey road for the skill tree */
+.road-line {
+  background-image: linear-gradient(var(--border) 55%, transparent 45%);
+  background-size: 3px 14px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
+
+/* 3D lab helpers */
+.persp { perspective: 900px; }
+.preserve3d { transform-style: preserve-3d; }
+.cube-face {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid rgba(245, 158, 11, 0.55);
+  background: #0c1d40;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  backface-visibility: hidden;
+}
+@keyframes spinCube {
+  from { transform: rotateX(-18deg) rotateY(0deg); }
+  to { transform: rotateX(-18deg) rotateY(360deg); }
+}
+.cube-spin { animation: spinCube 14s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cube-spin { animation: none; }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.floaty { animation: floaty 3.4s ease-in-out infinite; }
+.floaty-slow { animation: floaty 5.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .floaty, .floaty-slow { animation: none; }
+}
+
+/* «محاكاة حية» process tokens: elements bobbing inside the stage
+   they currently occupy while the simulation runs. */
+@keyframes simTokenBob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.18); }
+}
+.sim-token { animation: simTokenBob 1.15s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sim-token { animation: none; }
+}
+
+/* Topics ticker on the entry screen */
+@keyframes tickerMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+.ticker-track { animation: tickerMove 30s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+
+/* Visual lesson player slide transitions */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.slide-in { animation: slideIn 0.45s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .slide-in { animation: none; }
+}
+
+/* Simulated Telegram voice-call pulse */
+@keyframes ringPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+  70% { box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.ring-pulse { animation: ringPulse 1.6s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ring-pulse { animation: none; }
+}
+
+/* Flashcard flip */
+.flip-persp { perspective: 1200px; }
+.flip-inner { transform-style: preserve-3d; transition: transform 0.55s ease; position: relative; }
+.flip-inner.flipped { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); position: absolute; inset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner { transition: none; }
+}
+
+/* Issued student-code card: glowing gold frame with a soft breathing halo,
+   plus tiny floating sparkles for the light celebration moment. */
+@keyframes codeGlow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.55), 0 0 26px rgba(245, 158, 11, 0.30), 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
+  50% { box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.9), 0 0 46px rgba(245, 158, 11, 0.5), 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+}
+.code-celebrate {
+  background: linear-gradient(160deg, #3a2c10, #0c1d40 55%);
+  border: 1px solid rgba(245, 158, 11, 0.6);
+  animation: codeGlow 2.6s ease-in-out infinite;
+}
+@keyframes sparkleFloat {
+  0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.35; }
+  50% { transform: translateY(-8px) scale(1.15); opacity: 1; }
+}
+.celebrate-dot {
+  position: absolute;
+  color: var(--gold);
+  font-size: 15px;
+  text-shadow: 0 0 12px rgba(245, 158, 11, 0.85);
+  animation: sparkleFloat 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .code-celebrate, .celebrate-dot { animation: none; }
+}
+
+/* Animated progress fill (luxury pass): the width glides smoothly and
+   a soft sheen sweeps across the fill so progress feels alive. Apply
+   alongside the existing width style on any progress bar. */
+.lux-bar {
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  background-image: linear-gradient(110deg, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0) 80%);
+  background-size: 220% 100%;
+  animation: barSheen 2.8s ease-in-out infinite;
+}
+@keyframes barSheen {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lux-bar { animation: none; transition: none; }
+}
+
+/* Live Agent status indicator: a breathing sky dot with a soft halo
+   ring, plus three gentle typing dots — shown while «مدرّسك الذكي» is
+   explaining or thinking. */
+.agent-live-dot {
+  position: relative;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--sky);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+  flex-shrink: 0;
+}
+.agent-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(52, 211, 153, 0.55);
+  animation: agentHalo 1.8s ease-out infinite;
+}
+@keyframes agentHalo {
+  0% { transform: scale(0.55); opacity: 0.9; }
+  70% { transform: scale(1.15); opacity: 0; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+.typing-dots { display: inline-flex; gap: 4px; align-items: center; }
+.typing-dots i {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: var(--sky);
+  display: inline-block;
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+.typing-dots i:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-live-dot::after, .typing-dots i { animation: none; }
+}
+
+/* Light section scope (Mai's clarity pass): a destination section whose
+   BODY is light pastel flips the semantic tokens inside it, so every
+   var-based title/label/chip sitting directly on the light background
+   renders dark and readable — while self-contained dark .glass panels
+   inside the section restore the original dark tokens for their own
+   light text. Headings inside the light scope follow the flipped
+   --text token instead of the luxury white. */
+.light-scope {
+  --text: #17335f;
+  --dim: #5a6b8c;
+  --surface: #ffffff;
+  --surface2: #fdf6e0;
+  --border: rgba(90, 107, 140, 0.24);
+}
+html[data-mode="light"] .light-scope .glass {
+  --text: #17335f;
+  --dim: #5a6b8c;
+  --surface: #ffffff;
+  --surface2: #fdf6e0;
+  --border: rgba(90, 107, 140, 0.24);
+  background: linear-gradient(180deg, var(--glass-hi) 0%, var(--glass-lo) 100%);
+}
+.light-scope h1, .light-scope h2, .light-scope h3, .light-scope .font-display {
+  color: var(--text);
+}
+.light-scope .glass {
+  --text: #ffffff;
+  --dim: #ccd8e8;
+  --surface: #0c1d40;
+  --surface2: #1c3d5c;
+  --border: rgba(251, 191, 36, 0.24);
+  /* More opaque over a light backdrop so the glass panel stays a
+     deep, readable deep-emerald card inside the pastel section. */
+  background: linear-gradient(155deg, #1c3d5c 0%, #070d1d 100%);
+}
+
+/* Entry robot mascot eye-blink: a brief gentle blink every few
+   seconds (transform-box keeps the scale centered on the eyes). */
+.robot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robotBlink 4.8s ease-in-out infinite;
+}
+@keyframes robotBlink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94%, 96% { transform: scaleY(0.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .robot-eyes { animation: none; }
+}
+
+/* Entry robot pointing arm: the static pointing pose lives in the
+   SVG transform attribute (arm extended toward the registration
+   panel); this animation only adds a gentle repeated nudge in the
+   same direction, and the fingertip sparkles pulse softly with it.
+   transform-box: view-box keeps the rotation centered on the
+   shoulder point in SVG coordinates. Reduced motion leaves the arm
+   calmly pointing with no movement. */
+.robot-point-arm {
+  transform-box: view-box;
+  transform-origin: 174px 152px;
+  animation: robotPoint 2.4s ease-in-out infinite;
+}
+@keyframes robotPoint {
+  0%, 100% { transform: rotate(-104deg); }
+  50% { transform: rotate(-97deg); }
+}
+.point-spark { animation: sparkPulse 2.4s ease-in-out infinite; }
+@keyframes sparkPulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.95; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .robot-point-arm, .point-spark { animation: none; }
+}
+
+/* Robot speech bubble (Mai's addition, 2026-12-08): a small hint
+   bubble floating above the robot's head while it points at the
+   registration panel — «سجّل من هنا». Its 7.2s cycle is exactly
+   three pointing nudges (3 × 2.4s): it pops in with the pointing,
+   bobs gently while visible, then fades out and repeats. It is
+   pointer-events:none and sits above the robot only, so it never
+   covers a card or a button. Reduced motion leaves it calmly
+   visible with no movement. */
+.robot-bubble {
+  position: absolute;
+  left: 50%;
+  top: -2.6rem;
+  z-index: 5;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: robotBubble 7.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@keyframes robotBubble {
+  0% { opacity: 0; transform: translateX(-50%) translateY(7px) scale(0.88); }
+  7% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.04); }
+  11% { transform: translateX(-50%) translateY(0) scale(1); }
+  30% { transform: translateX(-50%) translateY(-3px) scale(1); }
+  48% { transform: translateX(-50%) translateY(0) scale(1); }
+  58% { opacity: 1; transform: translateX(-50%) translateY(-2px) scale(1); }
+  68%, 100% { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.92); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .robot-bubble { animation: none; }
+}
+
+/* NO SCROLLBARS ANYWHERE (Mai, 2026-12-10 — «تتشال نهائياً، مش
+   تتظبط ولا تتصغّر»): the narrow scrollbar and the empty trapped
+   scroll box are REMOVED completely — from the explanation area,
+   from the placement-exam environment, and from every other
+   surface. Scrolling itself is untouched and stays fully free:
+   touch swipe (up goes up, down goes down), mouse wheel and keys
+   all keep working exactly as before; only the visible bar is
+   gone, so content is simply seen and moved through directly. */
+html, body { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+.no-scrollbar::-webkit-scrollbar { display: none !important; }
+aside ol { scrollbar-width: none; -ms-overflow-style: none; }
+aside ol::-webkit-scrollbar { display: none; }
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  /* Smooth micro-transitions everywhere (tabs, explanation steps,
+     questions): interactive elements ease their colors, borders and
+     shadows. Component-layer utilities still win over this base rule. */
+  button, a, select, summary, input, textarea, [role="button"], [role="tab"] {
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+  }
+}
+
+/* ————————————————————————————————————————————————————————————————
+   Project-themed FX pass (Mai, 2026-12-08): staggered entrances for
+   every step's elements, a pulsing current step, separate rounded
+   digit boxes for every code (OTP + platform codes) that appear one
+   after another and pulse on the active box, a sheen sweep on the
+   pick cards and the login panel, a pop checkmark on selection,
+   binary-digit rain columns + a live-typing code caret on the entry
+   visual side, and a confetti burst on successful entry. Purely
+   visual — no workflow, sequence, or linking is touched, and no
+   verification code is ever displayed by these styles. */
+
+/* Staggered entrance: a container's children rise in one after
+   another (used on every entry step panel and pick-card grid). */
+@keyframes staggerIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stagger > * { animation: staggerIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger > *:nth-child(3) { animation-delay: 0.12s; }
+.stagger > *:nth-child(4) { animation-delay: 0.18s; }
+.stagger > *:nth-child(5) { animation-delay: 0.24s; }
+.stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger > *:nth-child(7) { animation-delay: 0.36s; }
+.stagger > *:nth-child(8) { animation-delay: 0.42s; }
+.stagger > *:nth-child(9) { animation-delay: 0.48s; }
+.stagger > *:nth-child(10) { animation-delay: 0.54s; }
+@media (prefers-reduced-motion: reduce) {
+  .stagger > * { animation: none; }
+}
+
+/* Pulsing current step in the registration steps bar: a soft gold
+   ring breathes around the active step dot (completed steps keep
+   their solid gold fill + ✓). */
+@keyframes stepPulse {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5), 0 10px 24px rgba(245, 158, 11, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(245, 158, 11, 0), 0 10px 24px rgba(245, 158, 11, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0), 0 10px 24px rgba(245, 158, 11, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+}
+.step-pulse { animation: stepPulse 1.7s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .step-pulse { animation: none; }
+}
+
+/* Sheen sweep on pick cards (roles / grade / track) on hover/focus. */
+.pick-card::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  transform: translateX(-240%) skewX(-16deg);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+.pick-card:hover::after, .pick-card:focus-visible::after { transform: translateX(340%) skewX(-16deg); }
+@media (prefers-reduced-motion: reduce) {
+  .pick-card::after { display: none; }
+}
+
+/* Pop checkmark badge: appears on the picked card (role / grade /
+   track) with a springy pop the moment it is chosen. */
+.pick-check {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, #34d399, #059669);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  animation: checkPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  pointer-events: none;
+}
+@keyframes checkPop {
+  0% { transform: scale(0) rotate(-40deg); opacity: 0; }
+  60% { transform: scale(1.3) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pick-check { animation: none; }
+}
+
+/* Slow sheen sweep across the login panel: a calm light pass every
+   few seconds (mostly idle), never over the robot or any control's
+   hit area — pointer-events none and purely decorative. */
+.shine-host { position: relative; overflow: hidden; }
+.shine-host::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.08) 50%, transparent 60%);
+  transform: translateX(-130%);
+  animation: shineSweep 8.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shineSweep {
+  0%, 58% { transform: translateX(-130%); }
+  88%, 100% { transform: translateX(130%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shine-host::after { animation: none; display: none; }
+}
+
+/* Separate rounded digit boxes (Mai's photo): every code typed on
+   the platform — the 6-digit verification code and the 4-digit
+   student/teacher/parent codes — is entered one digit per box.
+   Boxes appear one after another (staggered entrance), the box
+   waiting for its digit (and the focused box) pulses with a glowing
+   gold ring, filled boxes light up gold. The boxes only ever show
+   what the user types — the platform never writes a code into them. */
+.digit-wrap {
+  position: relative;
+  display: inline-block;
+  border-radius: 16px;
+  animation: otpBoxIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes otpBoxIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.digit-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(245, 158, 11, 0.75);
+  opacity: 0;
+  pointer-events: none;
+}
+.digit-wrap.digit-next::after, .digit-wrap:focus-within::after { animation: digitRing 1.7s ease-in-out infinite; }
+@keyframes digitRing {
+  0%, 100% { opacity: 0.35; box-shadow: 0 0 6px rgba(245, 158, 11, 0.25); }
+  50% { opacity: 1; box-shadow: 0 0 18px rgba(245, 158, 11, 0.5); }
+}
+.digit-box {
+  width: 2.7rem;
+  height: 3.3rem;
+  border-radius: 16px;
+  border: 1.5px solid rgba(251, 191, 36, 0.32);
+  background: var(--glass-lo);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  caret-color: var(--gold);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.digit-box.digit-filled { border-color: rgba(245, 158, 11, 0.6); background: rgba(245, 158, 11, 0.08); }
+.digit-box:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22), 0 0 16px rgba(245, 158, 11, 0.35); }
+html[data-mode="light"] .digit-box { border-color: rgba(18, 32, 54, 0.32); }
+@media (prefers-reduced-motion: reduce) {
+  .digit-wrap { animation: none; }
+  .digit-wrap.digit-next::after, .digit-wrap:focus-within::after { animation: none; opacity: 0.8; }
+}
+
+/* Blinking caret at the typing point of the live code window. */
+.code-caret {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  margin-inline-start: 2px;
+  vertical-align: -2px;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+  animation: caretBlink 0.9s steps(1) infinite;
+}
+@keyframes caretBlink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .code-caret { animation: none; }
+}
+
+/* Binary-digit rain columns on the entry backdrop: very faint gold /
+   teal / sky columns of 0s and 1s falling endlessly and slowly
+   behind everything (the wrapper clips and fades them at the
+   edges). Two stacked copies per column make the loop seamless. */
+.binary-col {
+  position: absolute;
+  top: 0;
+  width: 1ch;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.7;
+  text-align: center;
+  word-break: break-all;
+  animation: binaryFall linear infinite;
+  will-change: transform;
+  user-select: none;
+}
+.bin-gold { color: rgba(245, 158, 11, 0.5); }
+.bin-teal { color: rgba(45, 212, 191, 0.48); }
+.bin-sky { color: rgba(52, 211, 153, 0.45); }
+html[data-mode="light"] .bin-gold { color: rgba(180, 83, 9, 0.5); }
+html[data-mode="light"] .bin-teal { color: rgba(13, 148, 136, 0.48); }
+html[data-mode="light"] .bin-sky { color: rgba(3, 105, 161, 0.45); }
+@keyframes binaryFall {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .binary-col { animation: none; }
+}
+
+/* Confetti celebration burst on successful entry: gold / sky / teal
+   pieces rain once over the screen, then the layer is removed.
+   Pointer-events none — it never blocks a tap. */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  top: -3vh;
+  animation-name: confettiFall;
+  animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  animation-fill-mode: both;
+}
+.confetti-spin {
+  display: block;
+  animation-name: confettiSpin;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(-4vh); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(108vh); opacity: 0.85; }
+}
+@keyframes confettiSpin {
+  from { transform: translateX(-14px) rotate(0deg); }
+  to { transform: translateX(14px) rotate(320deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti-layer { display: none; }
+}
+
+/* Target flash (Mai, 2026-12-10): whenever a button press opens or
+   reveals a block, the page scrolls to it AND the block pulses with
+   a gold rim for a moment, so the student sees exactly what opened
+   and where — no manual scrolling to check whether a button worked. */
+.target-flash {
+  animation: targetFlash 1.6s ease-out 1;
+}
+@keyframes targetFlash {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); outline: 3px solid rgba(245, 158, 11, 0.95); outline-offset: 3px; }
+  25% { box-shadow: 0 0 34px 6px rgba(245, 158, 11, 0.45); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); outline: 3px solid rgba(245, 158, 11, 0); outline-offset: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .target-flash { animation: none; outline: 3px solid rgba(245, 158, 11, 0.9); outline-offset: 3px; }
+}
+
+/* Lesson-video stage (Mai, 2026-12-11): drifting
+   emerald/gold orbs behind the animated scene and keyword chips that
+   rise in one after another while the narration speaks. */
+.video-orbs span {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(2px);
+  opacity: 0.55;
+  animation: videoOrbDrift 11s ease-in-out infinite alternate;
+}
+.video-orbs span:nth-child(1) { width: 120px; height: 120px; top: -40px; inset-inline-start: 6%; background: radial-gradient(circle, rgba(245,158,11,0.5), transparent 70%); }
+.video-orbs span:nth-child(2) { width: 90px; height: 90px; bottom: -30px; inset-inline-end: 10%; background: radial-gradient(circle, rgba(45,212,191,0.5), transparent 70%); animation-delay: -3s; }
+.video-orbs span:nth-child(3) { width: 56px; height: 56px; top: 34%; inset-inline-end: 4%; background: radial-gradient(circle, rgba(52,211,153,0.55), transparent 70%); animation-delay: -6s; }
+.video-orbs span:nth-child(4) { width: 44px; height: 44px; bottom: 18%; inset-inline-start: 3%; background: radial-gradient(circle, rgba(251,191,36,0.55), transparent 70%); animation-delay: -8s; }
+@keyframes videoOrbDrift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(26px, 18px) scale(1.18); }
+}
+.video-chip { animation: videoChipIn 0.6s ease both; }
+@keyframes videoChipIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-orbs span, .video-chip { animation: none; }
+}
+
+/* ===== Mastery-map adventure archipelago (Mai, 2026-12-11) =====
+   A living emerald sea under the drawn islands: layered wave scallops
+   drifting in opposite directions, gold sparkle on the water, the
+   ship bobbing on the golden route, flags waving, beacon glow
+   breathing, fog sliding over locked islands. Decoration only —
+   every state, lock and button is the map's own, unchanged. */
+.adventure-sea {
+  background:
+    radial-gradient(ellipse 70% 26% at 16% 0%, rgba(45, 212, 191, 0.22), transparent 65%),
+    radial-gradient(ellipse 60% 22% at 86% 8%, rgba(245, 158, 11, 0.18), transparent 65%),
+    radial-gradient(ellipse 55% 18% at 50% 55%, rgba(52, 211, 153, 0.13), transparent 70%),
+    linear-gradient(180deg, #143a52 0%, #102c4a 34%, #0c1d40 68%, #070d1d 100%);
+}
+.adventure-sea::before,
+.adventure-sea::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.adventure-sea::before {
+  background-image:
+    radial-gradient(circle at 50% 120%, transparent 62%, rgba(110, 231, 183, 0.20) 63%, rgba(110, 231, 183, 0.20) 66%, transparent 67%),
+    radial-gradient(circle at 50% 120%, transparent 62%, rgba(45, 212, 191, 0.16) 63%, rgba(45, 212, 191, 0.16) 66%, transparent 67%);
+  background-size: 150px 54px, 210px 72px;
+  background-position: 0 0, 70px 26px;
+  animation: seaWaves 14s linear infinite;
+}
+.adventure-sea::after {
+  background-image:
+    radial-gradient(circle, rgba(253, 230, 138, 0.75) 1.4px, transparent 2.2px),
+    radial-gradient(circle, rgba(186, 230, 253, 0.65) 1.2px, transparent 2px);
+  background-size: 190px 170px, 260px 230px;
+  background-position: 30px 60px, 120px 150px;
+  opacity: 0.5;
+  animation: seaSparkle 5s ease-in-out infinite alternate;
+}
+@keyframes seaWaves {
+  from { background-position: 0 0, 70px 26px; }
+  to { background-position: 150px 0, -140px 26px; }
+}
+@keyframes seaSparkle {
+  from { opacity: 0.28; }
+  to { opacity: 0.62; }
+}
+.island-float { animation: islandFloat 7s ease-in-out infinite alternate; }
+@keyframes islandFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+.ship-bob { animation: shipBob 3.2s ease-in-out infinite alternate; transform-origin: 50% 85%; }
+@keyframes shipBob {
+  from { transform: translateY(0) rotate(-2.4deg); }
+  to { transform: translateY(-6px) rotate(2.4deg); }
+}
+.flag-wave { animation: flagWave 1.8s ease-in-out infinite alternate; transform-origin: left center; transform-box: fill-box; }
+@keyframes flagWave {
+  from { transform: skewY(-3deg) scaleX(1); }
+  to { transform: skewY(4deg) scaleX(0.94); }
+}
+.beacon-pulse { animation: beaconPulse 3.4s ease-in-out infinite alternate; }
+@keyframes beaconPulse {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+.treasure-glow { animation: treasureGlow 2.6s ease-in-out infinite alternate; }
+@keyframes treasureGlow {
+  from { filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.35)); }
+  to { filter: drop-shadow(0 0 9px rgba(251, 191, 36, 0.9)); }
+}
+.fog-drift { animation: fogDrift 9s ease-in-out infinite alternate; }
+@keyframes fogDrift {
+  from { transform: translateX(-14px); }
+  to { transform: translateX(14px); }
+}
+.cloud-drift { animation: cloudDrift 26s ease-in-out infinite alternate; }
+@keyframes cloudDrift {
+  from { transform: translateX(-18px); }
+  to { transform: translateX(26px); }
+}
+.route-dash { animation: routeDash 1.6s linear infinite; }
+@keyframes routeDash {
+  to { stroke-dashoffset: -30; }
+}
+.step-pulse-ring { animation: stepPulseRing 1.9s ease-in-out infinite; }
+@keyframes stepPulseRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55), 0 4px 12px rgba(217, 119, 6, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0), 0 4px 12px rgba(217, 119, 6, 0.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adventure-sea::before, .adventure-sea::after, .island-float, .ship-bob,
+  .flag-wave, .beacon-pulse, .treasure-glow, .fog-drift, .cloud-drift,
+  .route-dash, .step-pulse-ring { animation: none; }
+}
+
+/* Lesson-video scene drawings (Mai, 2026-12-11): the picture is an
+   animated drawing with NO written words — scenes zoom in, stars
+   twinkle, ideas orbit the topic, layers rise, and a little equaliser
+   dances while the male platform voice narrates. */
+.video-scene-in { animation: videoSceneIn 0.85s cubic-bezier(0.2, 0.8, 0.25, 1) both; }
+@keyframes videoSceneIn {
+  from { opacity: 0; transform: scale(1.07); }
+  to { opacity: 1; transform: scale(1); }
+}
+.video-twinkle { animation: videoTwinkle 2.4s ease-in-out infinite alternate; }
+@keyframes videoTwinkle {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+.video-orbit {
+  animation: videoOrbit 26s linear infinite;
+  transform-origin: 400px 215px;
+}
+@keyframes videoOrbit {
+  to { transform: rotate(360deg); }
+}
+.video-rise { animation: videoRise 1.1s cubic-bezier(0.2, 0.8, 0.25, 1) both; }
+@keyframes videoRise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.video-eq-bar {
+  transform-origin: bottom;
+  animation: videoEq 0.7s ease-in-out infinite alternate;
+}
+@keyframes videoEq {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-scene-in, .video-twinkle, .video-orbit, .video-rise, .video-eq-bar { animation: none; }
+}
+
+/* Lesson-video slides (Mai, 2026-12-11 — reference-video style):
+   each part is a slide with its title on top, a big book picture
+   slowly zooming/panning (Ken Burns) inside the emerald/gold stage, a
+   small caption under it that follows the narration, interactive
+   questions between slides, and a mind map at the end. */
+.video-kenburns { animation: videoKenBurns 26s ease-in-out infinite alternate; }
+@keyframes videoKenBurns {
+  from { transform: scale(1.02) translate(0, 0); }
+  to { transform: scale(1.16) translate(-1.6%, -2.2%); }
+}
+.video-caption { animation: videoCaptionIn 0.45s ease both; }
+@keyframes videoCaptionIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.video-branch { animation: videoRise 0.9s cubic-bezier(0.2, 0.8, 0.25, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .video-kenburns, .video-caption, .video-branch { animation: none; }
+}
+
+/* Lesson-video book pictures (Mai, 2026-12-11 night — «الصور
+   المتحركة تكون من الكتاب»): the school book's own picture for the
+   current lesson/part, presented with motion. Four gentle variants
+   rotate scene by scene so even a lesson with one book picture
+   keeps moving: zoom-in pan, zoom-out drift, side pan, float. */
+.video-book-motion-0 { animation: videoBookZoomIn 13s ease-in-out infinite alternate; }
+@keyframes videoBookZoomIn {
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.13) translate(-1.4%, -1.8%); }
+}
+.video-book-motion-1 { animation: videoBookZoomOut 13s ease-in-out infinite alternate; }
+@keyframes videoBookZoomOut {
+  from { transform: scale(1.14) translate(1.2%, 1.4%); }
+  to { transform: scale(1.01) translate(0, 0); }
+}
+.video-book-motion-2 { animation: videoBookPan 13s ease-in-out infinite alternate; }
+@keyframes videoBookPan {
+  from { transform: scale(1.08) translate(2%, 0); }
+  to { transform: scale(1.08) translate(-2%, 0); }
+}
+.video-book-motion-3 { animation: videoBookFloat 7s ease-in-out infinite alternate; }
+@keyframes videoBookFloat {
+  from { transform: translateY(5px) rotate(-0.4deg) scale(1.03); }
+  to { transform: translateY(-5px) rotate(0.4deg) scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-book-motion-0, .video-book-motion-1,
+  .video-book-motion-2, .video-book-motion-3 { animation: none; }
+}
+
+/* Ordinary lesson-video player (Mai, 2026-12-11): a normal video
+   seek bar with a gold fill thumb, a slim volume slider, and a
+   fullscreen frame that fills the screen like any video player. */
+.video-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  min-height: 0 !important;
+  padding: 0;
+  margin: 6px 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.35);
+  outline: none;
+  cursor: pointer;
+}
+.video-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f59e0b;
+  border: 2px solid #fff7e0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+.video-seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #f59e0b;
+  border: 2px solid #fff7e0;
+}
+.video-volume {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  min-height: 0 !important;
+  padding: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.4);
+  outline: none;
+  cursor: pointer;
+}
+.video-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #fff;
+}
+.video-volume::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: none;
+  border-radius: 9999px;
+  background: #fff;
+}
+.video-player-shell:fullscreen {
+  border: none;
+  border-radius: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+}
+.video-player-shell:fullscreen > div {
+  width: 100%;
+  max-height: 100vh;
+}
+
+/* Lesson-video illustrated scenes (Mai, 2026-12-11 — her reference
+   video's design): the dark slide-title bar, a big bright cartoon
+   scene that fills the frame and changes with the narration, and
+   a small subtitle with a dark outline and no box. Gentle life:
+   the hero bobs, a character waves, signal arcs pulse, gears
+   turn, the balance sways. */
+.video-subtitle {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.95), 0 0 7px rgba(0,0,0,0.85),
+    1px 0 2px rgba(0,0,0,0.9), -1px 0 2px rgba(0,0,0,0.9),
+    0 -1px 2px rgba(0,0,0,0.9);
+}
+.video-bob { animation: videoBob 4.6s ease-in-out infinite alternate; }
+@keyframes videoBob {
+  from { transform: translateY(3px); }
+  to { transform: translateY(-7px); }
+}
+.video-wave { animation: videoWave 1.6s ease-in-out infinite alternate; transform-origin: 30px -142px; }
+@keyframes videoWave {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(7deg); }
+}
+.video-signal { animation: videoSignal 1.8s ease-in-out infinite alternate; }
+@keyframes videoSignal {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+.video-spin-slow { animation: videoSpin 22s linear infinite; transform-origin: -34px -18px; }
+.video-spin-rev { animation: videoSpinRev 16s linear infinite; transform-origin: 58px 44px; }
+@keyframes videoSpin { to { transform: rotate(360deg); } }
+@keyframes videoSpinRev { to { transform: rotate(-360deg); } }
+.video-sway { animation: videoSway 4.4s ease-in-out infinite alternate; transform-origin: 0 -72px; }
+@keyframes videoSway {
+  from { transform: rotate(-2.4deg); }
+  to { transform: rotate(2.4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-bob, .video-wave, .video-signal,
+  .video-spin-slow, .video-spin-rev, .video-sway { animation: none; }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   LUXURY DESIGN — THE WHOLE PLATFORM (Mai, 2026-12-12 night:
+   «عاوزه تصميم فخم للمنصه كلها»). One premium layer over EVERY
+   interface — entry, student, supervising teacher, parent,
+   teacher content, games, 3D lab, podcast, code studio, exams:
+   champagne-gold foil rims with a double inner hairline, deep
+   layered jewel shadows, an elegant Arabic display face
+   (El Messiri) for headings, gold-foil primary buttons, frosted
+   luxury inputs with a gold focus halo, refined chips/pills,
+   gilded progress, and a soft vignette + gold-dust depth in the
+   backdrop. The navy stays exactly as it was in dark mode, the
+   transparent blur is cancelled (solid surfaces, no backdrop
+   blur — Mai, 2026-12-12 night), the animated
+   background keeps moving behind every interface, and the
+   statistics boxes keep their own colored outer halo. VISUAL
+   ONLY — no layout order, text, logic, or linking changed.
+   ════════════════════════════════════════════════════════════════ */
+:root {
+  --foil: linear-gradient(115deg, #8a5a00 0%, #d99a06 22%, #ffe9a8 42%, #f5b301 58%, #b97e04 78%, #ffdf8a 100%);
+  --foil-soft: rgba(245, 179, 1, 0.55);
+  --lux-shadow: 0 24px 54px rgba(3, 8, 20, 0.52), 0 8px 22px rgba(3, 8, 20, 0.38), 0 0 34px rgba(245, 179, 1, 0.10);
+  --lux-inset: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 0 0 1px rgba(255, 233, 168, 0.10), inset 0 -18px 34px rgba(3, 8, 20, 0.18);
+}
+html[data-mode="light"] {
+  --lux-shadow: 0 24px 50px rgba(120, 84, 0, 0.16), 0 8px 22px rgba(11, 27, 63, 0.10), 0 0 30px rgba(245, 179, 1, 0.14);
+  --lux-inset: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 233, 168, 0.35), inset 0 -16px 30px rgba(217, 154, 6, 0.07);
+}
+
+/* Elegant display headings everywhere (entry hero, lesson titles,
+   section heads on every interface). Body text keeps Tajawal. */
+h1, h2, .font-display {
+  font-family: "El Messiri", "Cairo", "Tajawal", system-ui, sans-serif;
+  letter-spacing: 0.1px;
+}
+h1 { text-shadow: 0 2px 18px rgba(245, 179, 1, 0.18); }
+html[data-mode="light"] h1 { text-shadow: 0 2px 16px rgba(217, 154, 6, 0.16); }
+
+/* Gold-foil text utility + gilded numbers stay readable. */
+::selection { background: rgba(245, 179, 1, 0.42); color: #17335f; }
+
+/* ——— Premium glass: every framed surface on every interface gets
+   the foil rim, the double hairline and the deep jewel shadow.
+   Solid opaque fill (transparent blur cancelled); navy kept. ——— */
+.glass, .panel-v, .neon-glass {
+  border: 1px solid var(--foil-soft);
+  box-shadow: var(--lux-shadow), var(--lux-inset);
+}
+.pick-card, .lesson-blur {
+  border: 1px solid var(--foil-soft);
+  box-shadow:
+    0 0 0 2px rgba(245, 179, 1, 0.38),
+    0 0 26px rgba(245, 179, 1, 0.34),
+    0 0 52px rgba(45, 212, 191, 0.14),
+    var(--lux-shadow), var(--lux-inset);
+}
+html[data-mode="light"] .glass,
+html[data-mode="light"] .panel-v,
+html[data-mode="light"] .neon-glass {
+  border: 1px solid rgba(217, 154, 6, 0.45);
+  box-shadow: var(--lux-shadow), var(--lux-inset);
+}
+html[data-mode="light"] .pick-card,
+html[data-mode="light"] .lesson-blur {
+  border: 1px solid rgba(217, 154, 6, 0.5);
+  box-shadow:
+    0 0 0 2px rgba(235, 162, 6, 0.42),
+    0 0 26px rgba(245, 179, 1, 0.40),
+    0 0 52px rgba(42, 157, 143, 0.16),
+    var(--lux-shadow), var(--lux-inset);
+}
+.pick-card:hover, .pick-card:focus-visible {
+  border-color: rgba(255, 223, 138, 0.95);
+  box-shadow:
+    0 0 0 2px rgba(245, 179, 1, 0.75),
+    0 0 38px rgba(245, 179, 1, 0.55),
+    0 0 70px rgba(45, 212, 191, 0.22),
+    0 30px 60px rgba(3, 8, 20, 0.5), var(--lux-inset);
+}
+
+/* Surface cards (the translucent --surface boxes used across the
+   student/teacher/parent dashboards) get the same luxury depth. */
+.bg-\[var\(--surface\)\], .bg-\[var\(--surface2\)\] {
+  box-shadow: 0 14px 34px rgba(3, 8, 20, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+html[data-mode="light"] .bg-\[var\(--surface\)\],
+html[data-mode="light"] .bg-\[var\(--surface2\)\] {
+  box-shadow: 0 14px 32px rgba(120, 84, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ——— Gold-foil primary buttons: brushed champagne gradient,
+   engraved navy label, warm halo; sheen sweep already exists. ——— */
+.btn-gold {
+  background: linear-gradient(115deg, #c98a04 0%, #f5b301 26%, #ffe9a8 48%, #fbd766 64%, #eba206 84%, #d99a06 100%);
+  background-size: 180% 180%;
+  border: 1px solid rgba(255, 233, 168, 0.9);
+  letter-spacing: 0.2px;
+  text-shadow: 0 1px 0 rgba(255, 246, 214, 0.65);
+  box-shadow:
+    0 4px 10px rgba(120, 84, 0, 0.35),
+    0 14px 32px rgba(245, 158, 11, 0.42),
+    0 0 26px rgba(245, 179, 1, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -3px 7px rgba(146, 64, 14, 0.5);
+  animation: foilShift 7s ease-in-out infinite alternate;
+}
+@keyframes foilShift {
+  from { background-position: 0% 40%; }
+  to { background-position: 100% 60%; }
+}
+@media (prefers-reduced-motion: reduce) { .btn-gold { animation: none; } }
+
+/* Every other button: a quiet luxury lift + gold focus ring, so
+   tabs, chips and actions feel premium without recoloring them. */
+button, [role="button"], summary { -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) {
+  button:not(:disabled):hover { filter: brightness(1.06); }
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible,
+summary:focus-visible, [role="tab"]:focus-visible {
+  outline: 2px solid rgba(245, 179, 1, 0.9);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(245, 179, 1, 0.22), 0 0 22px rgba(245, 179, 1, 0.35);
+}
+
+/* ——— Frosted luxury fields: inputs, selects and text areas on
+   every form (entry, ask box, homework, messages) ——— */
+input:not([type="checkbox"], [type="radio"], [type="range"]),
+select, textarea {
+  border-radius: 16px;
+  box-shadow: inset 0 2px 8px rgba(3, 8, 20, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+html[data-mode="light"] input:not([type="checkbox"], [type="radio"], [type="range"]),
+html[data-mode="light"] select, html[data-mode="light"] textarea {
+  box-shadow: inset 0 2px 8px rgba(120, 84, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: rgba(245, 179, 1, 0.85) !important;
+  box-shadow: 0 0 0 3px rgba(245, 179, 1, 0.24), 0 0 24px rgba(245, 179, 1, 0.32), inset 0 2px 8px rgba(3, 8, 20, 0.12);
+}
+::placeholder { opacity: 0.72; }
+
+/* Digit boxes: gilded vault feel. */
+.digit-box {
+  border: 1.5px solid rgba(245, 179, 1, 0.55);
+  box-shadow: inset 0 2px 10px rgba(3, 8, 20, 0.22), 0 8px 20px rgba(3, 8, 20, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.digit-box.digit-filled {
+  background: linear-gradient(160deg, rgba(255, 233, 168, 0.34), rgba(245, 179, 1, 0.14));
+  border-color: rgba(245, 179, 1, 0.9);
+}
+
+/* Chips & pills: pearl-glass with a gold hairline. */
+.pill-v, .check-pill {
+  border: 1px solid rgba(245, 179, 1, 0.42);
+  box-shadow: 0 10px 26px rgba(3, 8, 20, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+html[data-mode="light"] .pill-v, html[data-mode="light"] .check-pill {
+  border-color: rgba(217, 154, 6, 0.42);
+  box-shadow: 0 10px 24px rgba(120, 84, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Icon tiles & logo: sapphire jewel with a gold bezel. */
+.icon-3d, .brain-tile, .pick-ic {
+  border: 1.5px solid rgba(255, 223, 138, 0.75);
+  box-shadow:
+    0 0 0 2px rgba(245, 179, 1, 0.28),
+    0 14px 30px rgba(10, 20, 70, 0.42),
+    0 0 26px rgba(79, 195, 247, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -12px 22px rgba(10, 10, 60, 0.38);
+}
+
+/* Gilded progress fills + luxury divider lines. */
+.lux-bar { box-shadow: 0 0 14px rgba(245, 179, 1, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+hr { border: none; height: 1px; background: var(--foil); opacity: 0.55; }
+
+/* Tables (teacher/parent reports): gold-ruled luxury rows. */
+table { border-collapse: separate; border-spacing: 0; }
+th { letter-spacing: 0.2px; }
+tbody tr { transition: background-color 0.2s ease; }
+tbody tr:hover { background-color: rgba(245, 179, 1, 0.07); }
+
+/* Backdrop depth: a soft vignette + warm gold-dust glow folded
+   into the body gradient (the animated orbs, grid and 3D network
+   keep drifting above it on every interface). */
+body {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 233, 168, 0.10), transparent 55%),
+    radial-gradient(140% 120% at 50% 115%, rgba(3, 8, 20, 0.42), transparent 60%),
+    linear-gradient(155deg, var(--bg-2) 0%, var(--bg-1) 30%, #12294d 52%, #1c3d5c 78%, #123830 100%);
+  background-size: 230% 230%, 230% 230%, 230% 230%;
+}
+html[data-mode="light"] body {
+  background:
+    radial-gradient(110% 80% at 50% 0%, rgba(255, 246, 214, 0.55), transparent 55%),
+    radial-gradient(62% 52% at 90% -4%, #f3d57a 0%, rgba(243, 213, 122, 0) 72%),
+    radial-gradient(58% 62% at -4% 28%, #c5d9f0 0%, rgba(197, 217, 240, 0) 72%),
+    radial-gradient(68% 58% at 50% 110%, #a8e6da 0%, rgba(168, 230, 218, 0) 74%),
+    linear-gradient(140deg, #c5d9f0 0%, #fbf8ec 36%, #f3d57a 68%, #a8e6da 100%);
+  background-size: 190% 190%;
+}
+/* The top gold line becomes a living foil thread. */
+html::before {
+  height: 3px;
+  background: var(--foil);
+  background-size: 220% 100%;
+  box-shadow: 0 1px 12px rgba(245, 179, 1, 0.55);
+  animation: foilShift 9s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) { html::before { animation: none; } }
+
+/* ════════════════════════════════════════════════════════════════
+   ROYAL LUXURY — «عاوزه افخم من كده» (Mai, 2026-12-12 night).
+   A visibly richer tier over the previous luxury layer, on EVERY
+   interface (entry, student, supervising teacher, parent, teacher
+   content, games, 3D lab, podcast, code studio, exams):
+   • Amiri — an elegant Arabic display face — for the big headings,
+     with the main headline in navy-and-gold foil (gold foil in
+     dark mode).
+   • Every framed surface becomes an ivory-champagne (light) /
+     deep-navy (dark, navy kept exactly) plaque: a 2px gold frame,
+     an inner gold hairline, a gold foil strip across the top edge,
+     and deep layered jewel shadows with a warm gold glow.
+   • The backdrop turns richer champagne gold with stronger aurora
+     orbs and gold grid/dots (light) / stronger golden glow over
+     the kept navy (dark) — still animated behind every interface.
+   • Gold-foil buttons, icon tiles, chips and fields get a thicker
+     gold bezel and a stronger halo.
+   Solid surfaces only — the transparent blur stays cancelled; the
+   statistics boxes keep their own colored outer halo (inline
+   shadow wins over this layer). VISUAL ONLY — no layout order,
+   text, logic, or linking changed.
+   ════════════════════════════════════════════════════════════════ */
+
+/* Stronger aurora + gold dust in the animated backdrop. */
+:root {
+  --orb-1: rgba(245, 190, 70, 0.58);
+  --orb-2: rgba(80, 170, 240, 0.48);
+  --orb-3: rgba(230, 175, 75, 0.42);
+  --orb-4: rgba(45, 180, 145, 0.40);
+  --dot-2: rgba(251, 191, 36, 0.65);
+  --grid-line: rgba(251, 191, 36, 0.26);
+}
+html[data-mode="light"] {
+  --orb-1: rgba(240, 201, 78, 0.55);
+  --orb-2: rgba(150, 195, 240, 0.50);
+  --orb-3: rgba(120, 220, 200, 0.48);
+  --orb-4: rgba(251, 240, 200, 0.55);
+  --orb-5: rgba(79, 195, 247, 0.22);
+  --dot-1: rgba(70, 95, 140, 0.65);
+  --dot-2: rgba(154, 107, 0, 0.85);
+  --grid-line: rgba(180, 130, 20, 0.30);
+}
+
+/* Richer champagne backdrop (light) / deeper golden glow over the
+   kept navy (dark). Same animated pan as before. */
+html[data-mode="light"] body {
+  background:
+    radial-gradient(115% 85% at 50% 0%, rgba(255, 246, 214, 0.65), transparent 55%),
+    radial-gradient(62% 52% at 90% -4%, #f0c94e 0%, rgba(240, 201, 78, 0) 74%),
+    radial-gradient(58% 62% at -4% 28%, #a9c8ee 0%, rgba(169, 200, 238, 0) 74%),
+    radial-gradient(68% 58% at 50% 112%, #8fdcc9 0%, rgba(143, 220, 201, 0) 76%),
+    radial-gradient(150% 120% at 50% 50%, transparent 58%, rgba(11, 27, 63, 0.16) 100%),
+    linear-gradient(140deg, #bcd4f2 0%, #fdf6dd 34%, #f6dc8d 68%, #9fe0d0 100%);
+  background-size: 190% 190%;
+}
+body {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 233, 168, 0.18), transparent 55%),
+    radial-gradient(140% 120% at 50% 115%, rgba(3, 8, 20, 0.5), transparent 60%),
+    linear-gradient(155deg, var(--bg-2) 0%, var(--bg-1) 30%, #12294d 52%, #1c3d5c 78%, #123830 100%);
+  background-size: 230% 230%, 230% 230%, 230% 230%;
+}
+
+/* Elegant Amiri headings; the main headline in foil. */
+h1, h2 {
+  font-family: "Amiri", "El Messiri", "Cairo", serif;
+  font-weight: 700;
+}
+h1 {
+  background: linear-gradient(100deg, #ffe9a8 0%, #f5b301 38%, #fff3cf 55%, #d99a06 78%, #ffe9a8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 14px rgba(245, 179, 1, 0.35));
+}
+html[data-mode="light"] h1 {
+  background: linear-gradient(100deg, #0b1b3f 0%, #17335f 30%, #8a5a00 58%, #c98a04 78%, #0b1b3f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 12px rgba(217, 154, 6, 0.30));
+}
+h1 span { -webkit-text-fill-color: var(--gold); }
+h2 { text-shadow: 0 1px 12px rgba(245, 179, 1, 0.22); }
+html[data-mode="light"] h2 { text-shadow: 0 1px 10px rgba(217, 154, 6, 0.22); }
+
+/* ——— The royal plaque: double gold frame + foil top strip + deep
+   jewel shadow on every framed surface, every interface. ——— */
+.glass, .panel-v, .neon-glass, .pick-card, .lesson-blur {
+  border: 2px solid rgba(217, 154, 6, 0.85);
+  box-shadow:
+    inset 0 4px 0 0 rgba(217, 154, 6, 0.9),
+    inset 0 0 0 1px rgba(255, 233, 168, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -22px 38px rgba(3, 8, 20, 0.20),
+    0 28px 60px rgba(3, 8, 20, 0.55),
+    0 10px 26px rgba(3, 8, 20, 0.40),
+    0 0 42px rgba(245, 179, 1, 0.22);
+}
+.glass, .panel-v {
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(255, 233, 168, 0.20), rgba(255, 233, 168, 0) 55%),
+    linear-gradient(155deg, #234a70 0%, #0a1836 70%, #1c3d5c 130%);
+  background-size: 160% 160%, 220% 220%;
+}
+.pick-card, .lesson-blur {
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(255, 233, 168, 0.22), rgba(255, 233, 168, 0) 55%),
+    linear-gradient(155deg, #234a70 0%, #0a1836 75%, #1c3d5c 135%);
+  background-size: 160% 160%, 220% 220%;
+  box-shadow:
+    inset 0 4px 0 0 rgba(217, 154, 6, 0.9),
+    inset 0 0 0 1px rgba(255, 233, 168, 0.45),
+    inset 0 -22px 38px rgba(3, 8, 20, 0.20),
+    0 0 0 2px rgba(245, 179, 1, 0.45),
+    0 0 34px rgba(245, 179, 1, 0.42),
+    0 0 64px rgba(45, 212, 191, 0.18),
+    0 28px 60px rgba(3, 8, 20, 0.55);
+}
+html[data-mode="light"] .glass,
+html[data-mode="light"] .panel-v,
+html[data-mode="light"] .neon-glass,
+html[data-mode="light"] .pick-card,
+html[data-mode="light"] .lesson-blur {
+  border: 2px solid rgba(201, 138, 4, 0.9);
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(255, 233, 168, 0.55), rgba(255, 233, 168, 0) 58%),
+    linear-gradient(165deg, #fffdf4 0%, #fdf3d3 62%, #fbe9b8 115%);
+  background-size: 160% 160%, 220% 220%;
+  box-shadow:
+    inset 0 4px 0 0 rgba(201, 138, 4, 0.95),
+    inset 0 0 0 1px rgba(255, 233, 168, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -22px 38px rgba(217, 154, 6, 0.12),
+    0 28px 58px rgba(120, 84, 0, 0.24),
+    0 10px 26px rgba(11, 27, 63, 0.14),
+    0 0 42px rgba(245, 179, 1, 0.30);
+}
+html[data-mode="light"] .pick-card,
+html[data-mode="light"] .lesson-blur {
+  box-shadow:
+    inset 0 4px 0 0 rgba(201, 138, 4, 0.95),
+    inset 0 0 0 1px rgba(255, 233, 168, 0.85),
+    inset 0 -22px 38px rgba(217, 154, 6, 0.12),
+    0 0 0 2px rgba(235, 162, 6, 0.5),
+    0 0 34px rgba(245, 179, 1, 0.48),
+    0 0 64px rgba(42, 157, 143, 0.20),
+    0 28px 58px rgba(120, 84, 0, 0.24);
+}
+.pick-card:hover, .pick-card:focus-visible {
+  border-color: rgba(255, 223, 138, 1);
+  transform: translateY(-5px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pick-card:hover, .pick-card:focus-visible { transform: none; }
+}
+
+/* Surface boxes across the dashboards join the royal treatment. */
+.bg-\[var\(--surface\)\], .bg-\[var\(--surface2\)\] {
+  border: 1.5px solid rgba(217, 154, 6, 0.55);
+  box-shadow:
+    inset 0 3px 0 0 rgba(217, 154, 6, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 18px 40px rgba(3, 8, 20, 0.38),
+    0 0 26px rgba(245, 179, 1, 0.14);
+}
+html[data-mode="light"] .bg-\[var\(--surface\)\],
+html[data-mode="light"] .bg-\[var\(--surface2\)\] {
+  border-color: rgba(201, 138, 4, 0.6);
+  box-shadow:
+    inset 0 3px 0 0 rgba(201, 138, 4, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 40px rgba(120, 84, 0, 0.18),
+    0 0 26px rgba(245, 179, 1, 0.20);
+}
+
+/* ——— Gold-foil buttons: thicker bezel, ring, stronger halo. ——— */
+.btn-gold {
+  border: 1.5px solid rgba(255, 233, 168, 1);
+  font-family: "El Messiri", "Cairo", "Tajawal", sans-serif;
+  box-shadow:
+    0 0 0 2px rgba(245, 179, 1, 0.40),
+    0 5px 12px rgba(120, 84, 0, 0.40),
+    0 16px 38px rgba(245, 158, 11, 0.52),
+    0 0 38px rgba(245, 179, 1, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -4px 8px rgba(146, 64, 14, 0.55);
+}
+button:not(.btn-gold):not(.royal-btn):not(.glass):not(.pick-card):not(.lesson-blur):not(.panel-v):not(.neon-glass):not(:disabled) {
+  box-shadow: 0 8px 22px rgba(3, 8, 20, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+html[data-mode="light"] button:not(.btn-gold):not(.royal-btn):not(.glass):not(.pick-card):not(.lesson-blur):not(.panel-v):not(.neon-glass):not(:disabled) {
+  box-shadow: 0 8px 22px rgba(120, 84, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Icon tiles & logo: sapphire jewel in a thick gold bezel. */
+.icon-3d, .brain-tile, .pick-ic {
+  border: 2px solid rgba(255, 223, 138, 0.95);
+  box-shadow:
+    0 0 0 2px rgba(245, 179, 1, 0.45),
+    0 16px 34px rgba(10, 20, 70, 0.48),
+    0 0 36px rgba(79, 195, 247, 0.45),
+    0 0 22px rgba(245, 179, 1, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -12px 22px rgba(10, 10, 60, 0.38);
+}
+
+/* Chips & pills: ivory pearl with a real gold frame. */
+.pill-v, .check-pill {
+  border: 1.5px solid rgba(217, 154, 6, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 12px 28px rgba(3, 8, 20, 0.38),
+    0 0 20px rgba(245, 179, 1, 0.22);
+}
+html[data-mode="light"] .pill-v, html[data-mode="light"] .check-pill {
+  background: linear-gradient(165deg, #fffdf4, #fdf0c4);
+  border-color: rgba(201, 138, 4, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 28px rgba(120, 84, 0, 0.20),
+    0 0 20px rgba(245, 179, 1, 0.28);
+}
+
+/* Fields: gilded focus halo, deeper inset. */
+input:focus, select:focus, textarea:focus {
+  box-shadow:
+    0 0 0 3px rgba(245, 179, 1, 0.32),
+    0 0 34px rgba(245, 179, 1, 0.45),
+    inset 0 2px 8px rgba(3, 8, 20, 0.12);
+}
+.digit-box {
+  border: 2px solid rgba(217, 154, 6, 0.8);
+  box-shadow:
+    inset 0 3px 0 0 rgba(217, 154, 6, 0.7),
+    inset 0 2px 10px rgba(3, 8, 20, 0.22),
+    0 10px 24px rgba(3, 8, 20, 0.32),
+    0 0 18px rgba(245, 179, 1, 0.25);
+}
+
+/* Gilded progress, foil rules, and a thicker living top thread. */
+.lux-bar { box-shadow: 0 0 20px rgba(245, 179, 1, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+hr { height: 2px; opacity: 0.8; }
+html::before {
+  height: 4px;
+  box-shadow: 0 2px 18px rgba(245, 179, 1, 0.75);
+}
+
+/* ————————————————————————————————————————————————————————————————
+   Royal brand plaque & the buttons beside it (Mai, 2026-12-12 —
+   «غيرلي اشكال ازرار مدرسك الذكي والزراير اللي جنبها تبق افخم»):
+   the «مدرّسك الذكي» nameplate and every button/chip next to it
+   (dark/light toggle, sign-out, session context chips, entry-card
+   brand row and its role-button jewels) leave the plain pill /
+   rounded-rect shapes behind for a cut-corner royal shape — an
+   almond-leaf silhouette (sharp corners on one diagonal, sweeping
+   curves on the other) in a double gold frame with an outer halo
+   ring, a foil sheen sweep on hover, and an octagonal sapphire
+   jewel for the brand icon. Shape and finish only: labels, order,
+   wiring and behaviour are untouched. Both modes dressed.
+   ———————————————————————————————————————————————————————————————— */
+
+/* The nameplate itself: leaf-shaped plaque, double gold frame. */
+.brand-plaque {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1.15rem 0.65rem;
+  border-radius: 6px 28px 6px 28px;
+  border: 2px solid rgba(217, 154, 6, 0.95);
+  background:
+    radial-gradient(120% 130% at 15% 0%, rgba(255, 233, 168, 0.28), rgba(255, 233, 168, 0) 55%),
+    linear-gradient(155deg, #234a70 0%, #0a1836 72%, #1c3d5c 130%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 233, 168, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -14px 24px rgba(3, 8, 20, 0.35),
+    0 0 0 3px rgba(245, 179, 1, 0.20),
+    0 16px 34px rgba(3, 8, 20, 0.5),
+    0 0 34px rgba(245, 179, 1, 0.38);
+}
+html[data-mode="light"] .brand-plaque {
+  border-color: rgba(201, 138, 4, 0.95);
+  background:
+    radial-gradient(120% 130% at 15% 0%, rgba(255, 233, 168, 0.65), rgba(255, 233, 168, 0) 58%),
+    linear-gradient(160deg, #fffdf4 0%, #fdf3d3 60%, #f7e3a1 125%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 233, 168, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -14px 24px rgba(217, 154, 6, 0.16),
+    0 0 0 3px rgba(245, 179, 1, 0.22),
+    0 16px 34px rgba(120, 84, 0, 0.26),
+    0 0 34px rgba(245, 179, 1, 0.42);
+}
+/* Crown diamond riding the plaque's top edge. */
+.brand-plaque::before {
+  content: "✦";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 10px;
+  color: #17335f;
+  background: linear-gradient(140deg, #ffe9a8 0%, #f5b301 55%, #c98a04 100%);
+  border: 1.5px solid rgba(255, 244, 200, 0.95);
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(120, 84, 0, 0.45), 0 0 16px rgba(245, 179, 1, 0.65);
+  pointer-events: none;
+}
+/* Foil rule with a centre diamond under the name. */
+.brand-rule {
+  display: block;
+  height: 2px;
+  margin-top: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #d99a06 18%, #ffe9a8 50%, #d99a06 82%, transparent);
+  box-shadow: 0 1px 8px rgba(245, 179, 1, 0.55);
+}
+/* Gold-foil lettering for the platform name. */
+.brand-title {
+  font-family: "El Messiri", "Cairo", "Tajawal", sans-serif;
+  background: linear-gradient(100deg, #ffe9a8 0%, #f5b301 38%, #fff3cf 55%, #d99a06 78%, #ffe9a8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 6px rgba(245, 179, 1, 0.45));
+}
+html[data-mode="light"] .brand-title {
+  background: linear-gradient(100deg, #0b1b3f 0%, #8a5a00 42%, #c98a04 62%, #0b1b3f 105%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 6px rgba(217, 154, 6, 0.35));
+}
+
+/* Octagonal sapphire jewel in a gold bezel (brand icon). The outer
+   span is the gold frame, the inner span the sapphire stone; both
+   are clipped to the same octagon so the frame follows the shape. */
+.brand-jewel {
+  display: inline-flex;
+  flex: none;
+  padding: 2.5px;
+  background: linear-gradient(145deg, #ffe9a8 0%, #f5b301 45%, #a87400 100%);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  filter: drop-shadow(0 8px 16px rgba(10, 20, 70, 0.5)) drop-shadow(0 0 14px rgba(245, 179, 1, 0.5));
+}
+.brand-jewel-in {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(90% 90% at 25% 12%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(145deg, #4fc3f7 0%, #2b5ea8 52%, #3a3f9e 100%);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+
+/* The buttons beside the nameplate: same leaf silhouette, mirrored
+   diagonal, double gold frame, halo ring and a foil sheen sweep. */
+.royal-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: 20px 5px 20px 5px;
+  border: 2px solid rgba(217, 154, 6, 0.9);
+  background:
+    radial-gradient(120% 140% at 85% 0%, rgba(255, 233, 168, 0.30), rgba(255, 233, 168, 0) 55%),
+    linear-gradient(155deg, #234a70 0%, #0a1836 75%, #1c3d5c 135%);
+  color: var(--text);
+  font-family: "El Messiri", "Cairo", "Tajawal", sans-serif;
+  font-weight: 700;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 233, 168, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -10px 18px rgba(3, 8, 20, 0.32),
+    0 0 0 2.5px rgba(245, 179, 1, 0.18),
+    0 12px 26px rgba(3, 8, 20, 0.45),
+    0 0 24px rgba(245, 179, 1, 0.30);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+html[data-mode="light"] .royal-btn {
+  border-color: rgba(201, 138, 4, 0.92);
+  background:
+    radial-gradient(120% 140% at 85% 0%, rgba(255, 233, 168, 0.7), rgba(255, 233, 168, 0) 58%),
+    linear-gradient(160deg, #fffdf4 0%, #fdf3d3 62%, #f7e3a1 130%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 233, 168, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -10px 18px rgba(217, 154, 6, 0.15),
+    0 0 0 2.5px rgba(245, 179, 1, 0.20),
+    0 12px 26px rgba(120, 84, 0, 0.24),
+    0 0 24px rgba(245, 179, 1, 0.36);
+}
+.royal-btn::after {
+  content: "";
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-260%) skewX(-18deg);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+.royal-btn:hover::after, .royal-btn:focus-visible::after { transform: translateX(360%) skewX(-18deg); }
+.royal-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+.royal-btn:active { transform: translateY(1px); }
+.royal-btn:focus-visible {
+  outline: 2px solid rgba(245, 179, 1, 0.9);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .royal-btn { transition: none; }
+  .royal-btn::after { display: none; }
+  .royal-btn:hover, .royal-btn:active { transform: none; }
+}
+/* Small gold medallion carrying a royal button's icon. */
+.royal-medal {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+  line-height: 1;
+  border-radius: 50%;
+  /* Sapphire stone in a gold ring, so the moon/sun/door glyph stays
+     readable instead of melting into a gold disc. */
+  background: radial-gradient(90% 90% at 30% 20%, #7dd3fc 0%, #2b5ea8 55%, #1c2f6e 100%);
+  border: 1.5px solid rgba(245, 179, 1, 0.95);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 3px 8px rgba(10, 20, 70, 0.45), 0 0 10px rgba(245, 179, 1, 0.5);
+}
+
+/* Session context chips beside the nameplate join the same shape. */
+.royal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 16px 4px 16px 4px;
+  border: 1.5px solid rgba(217, 154, 6, 0.85);
+  background:
+    radial-gradient(120% 140% at 85% 0%, rgba(255, 233, 168, 0.26), rgba(255, 233, 168, 0) 55%),
+    linear-gradient(155deg, #234a70 0%, #0a1836 78%, #1c3d5c 135%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 233, 168, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 0 2px rgba(245, 179, 1, 0.15),
+    0 10px 22px rgba(3, 8, 20, 0.42),
+    0 0 20px rgba(245, 179, 1, 0.26);
+}
+html[data-mode="light"] .royal-chip {
+  border-color: rgba(201, 138, 4, 0.88);
+  background:
+    radial-gradient(120% 140% at 85% 0%, rgba(255, 233, 168, 0.65), rgba(255, 233, 168, 0) 58%),
+    linear-gradient(160deg, #fffdf4 0%, #fdf3d3 64%, #f7e3a1 130%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 233, 168, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 2px rgba(245, 179, 1, 0.18),
+    0 10px 22px rgba(120, 84, 0, 0.22),
+    0 0 20px rgba(245, 179, 1, 0.32);
+}
+
+/* Role-button jewels on the entry card: octagonal cut like the
+   brand jewel, with a gold drop-shadow halo following the cut. */
+.pick-ic {
+  border-radius: 0;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  filter: drop-shadow(0 8px 14px rgba(10, 20, 70, 0.45)) drop-shadow(0 0 12px rgba(245, 179, 1, 0.45));
+}
+
+/* ————————————————————————————————————————————————————————————————
+   CALM COLORS PASS (Mai, 2026-12-13 — «هدى الالون اللى جوه المنصه
+   ده تبقى هديه شويه»): the same royal/luxury design, shapes and
+   animated background, with the saturation and glow turned down a
+   notch everywhere inside the platform — softer pastel backdrop,
+   gentler aurora orbs/grid/dots, quieter gold frames and halos,
+   muted champagne buttons — so the colors rest the eye instead of
+   shouting. The navy stays exactly as it was, solid surfaces (no
+   transparent blur), the background keeps moving behind every
+   interface, and the statistics boxes keep their own colored
+   outer halo (inline styles win over this layer). VISUAL ONLY —
+   no layout, text, logic, or linking changed.
+   ———————————————————————————————————————————————————————————————— */
+
+/* Softer shared tokens: muted champagne gold instead of bright
+   yellow-gold; text tokens untouched so contrast stays full. */
+:root {
+  --accent: #d9a83c;
+  --gold: #e8bc4a;
+  --amber: #e0a83e;
+  --border: rgba(232, 188, 74, 0.28);
+  --foil: linear-gradient(115deg, #9a741f 0%, #cfa14a 24%, #f2dfae 44%, #e0b95c 60%, #b98c33 80%, #eed9a4 100%);
+  --foil-soft: rgba(224, 185, 92, 0.38);
+  --orb-1: rgba(232, 196, 110, 0.34);
+  --orb-2: rgba(110, 175, 230, 0.30);
+  --orb-3: rgba(222, 190, 110, 0.26);
+  --orb-4: rgba(90, 190, 160, 0.24);
+  --orb-5: rgba(140, 145, 225, 0.18);
+  --dot-1: rgba(140, 205, 255, 0.34);
+  --dot-2: rgba(232, 188, 74, 0.36);
+  --grid-line: rgba(232, 188, 74, 0.13);
+  --lux-shadow: 0 20px 44px rgba(3, 8, 20, 0.44), 0 7px 18px rgba(3, 8, 20, 0.32), 0 0 22px rgba(224, 185, 92, 0.06);
+}
+html[data-mode="light"] {
+  --accent: #cf9a2e;
+  --bg2: #f7efdb;
+  --surface2: #fbf4df;
+  --orb-1: rgba(238, 217, 164, 0.34);
+  --orb-2: rgba(195, 216, 240, 0.32);
+  --orb-3: rgba(190, 230, 220, 0.30);
+  --orb-4: rgba(251, 244, 220, 0.34);
+  --orb-5: rgba(120, 200, 240, 0.12);
+  --dot-1: rgba(90, 107, 140, 0.42);
+  --dot-2: rgba(154, 107, 0, 0.5);
+  --grid-line: rgba(160, 130, 70, 0.16);
+  --lux-shadow: 0 20px 42px rgba(120, 84, 0, 0.12), 0 7px 18px rgba(11, 27, 63, 0.08), 0 0 20px rgba(224, 185, 92, 0.08);
+}
+
+/* Backdrops: same four-color blend and navy base, at restful
+   strength; the slow pan and drifting orbs keep moving. */
+html[data-mode="light"] body {
+  background:
+    radial-gradient(115% 85% at 50% 0%, rgba(255, 248, 226, 0.5), transparent 55%),
+    radial-gradient(62% 52% at 90% -4%, #eed9a4 0%, rgba(238, 217, 164, 0) 74%),
+    radial-gradient(58% 62% at -4% 28%, #d3e2f2 0%, rgba(211, 226, 242, 0) 74%),
+    radial-gradient(68% 58% at 50% 112%, #bfe6dc 0%, rgba(191, 230, 220, 0) 76%),
+    radial-gradient(150% 120% at 50% 50%, transparent 62%, rgba(11, 27, 63, 0.08) 100%),
+    linear-gradient(140deg, #d3e2f2 0%, #fbf8ec 36%, #f2e3b8 68%, #c2e6dc 100%);
+  background-size: 190% 190%;
+}
+body {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(242, 223, 174, 0.09), transparent 55%),
+    radial-gradient(140% 120% at 50% 115%, rgba(3, 8, 20, 0.42), transparent 60%),
+    linear-gradient(155deg, var(--bg-2) 0%, var(--bg-1) 30%, #12294d 52%, #1c3d5c 78%, #123830 100%);
+  background-size: 230% 230%, 230% 230%, 230% 230%;
+}
+/* Grid/dots layer and the 3D network sit quieter behind the text. */
+body::after { opacity: 0.62; }
+.bg3d-canvas { filter: brightness(1.35) saturate(1.05); }
+html[data-mode="light"] .bg3d-canvas { filter: none; opacity: 0.68; }
+.bin-gold { color: rgba(224, 185, 92, 0.3); }
+.bin-teal { color: rgba(90, 200, 185, 0.28); }
+.bin-sky { color: rgba(90, 200, 165, 0.27); }
+html[data-mode="light"] .bin-gold { color: rgba(154, 107, 0, 0.3); }
+html[data-mode="light"] .bin-teal { color: rgba(20, 140, 130, 0.28); }
+html[data-mode="light"] .bin-sky { color: rgba(20, 110, 160, 0.27); }
+
+/* Headlines: foil kept, glare removed. */
+h1 {
+  background: linear-gradient(100deg, #f2dfae 0%, #e0b95c 40%, #f7ecc9 56%, #cfa14a 80%, #f2dfae 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 8px rgba(224, 185, 92, 0.18));
+}
+html[data-mode="light"] h1 {
+  background: linear-gradient(100deg, #0b1b3f 0%, #24406e 34%, #9a741f 62%, #b98c33 80%, #0b1b3f 105%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 7px rgba(180, 140, 50, 0.16));
+}
+h2 { text-shadow: 0 1px 7px rgba(224, 185, 92, 0.12); }
+html[data-mode="light"] h2 { text-shadow: 0 1px 6px rgba(180, 140, 50, 0.12); }
+::selection { background: rgba(224, 185, 92, 0.32); }
+
+/* Royal plaques: same double frame and top strip, gentler gold
+   and a much softer halo. */
+.glass, .panel-v, .neon-glass, .pick-card, .lesson-blur {
+  border: 2px solid rgba(207, 161, 74, 0.52);
+  box-shadow:
+    inset 0 3px 0 0 rgba(207, 161, 74, 0.55),
+    inset 0 0 0 1px rgba(242, 223, 174, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -20px 34px rgba(3, 8, 20, 0.16),
+    0 22px 48px rgba(3, 8, 20, 0.46),
+    0 8px 20px rgba(3, 8, 20, 0.32),
+    0 0 24px rgba(224, 185, 92, 0.10);
+}
+.glass, .panel-v {
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(242, 223, 174, 0.12), rgba(242, 223, 174, 0) 55%),
+    linear-gradient(155deg, #234a70 0%, #0a1836 70%, #1c3d5c 130%);
+  background-size: 160% 160%, 220% 220%;
+}
+.pick-card, .lesson-blur {
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(242, 223, 174, 0.13), rgba(242, 223, 174, 0) 55%),
+    linear-gradient(155deg, #234a70 0%, #0a1836 75%, #1c3d5c 135%);
+  background-size: 160% 160%, 220% 220%;
+  box-shadow:
+    inset 0 3px 0 0 rgba(207, 161, 74, 0.55),
+    inset 0 0 0 1px rgba(242, 223, 174, 0.28),
+    inset 0 -20px 34px rgba(3, 8, 20, 0.16),
+    0 0 0 2px rgba(224, 185, 92, 0.26),
+    0 0 20px rgba(224, 185, 92, 0.20),
+    0 0 38px rgba(90, 200, 185, 0.10),
+    0 22px 48px rgba(3, 8, 20, 0.46);
+}
+html[data-mode="light"] .glass,
+html[data-mode="light"] .panel-v,
+html[data-mode="light"] .neon-glass,
+html[data-mode="light"] .pick-card,
+html[data-mode="light"] .lesson-blur {
+  border: 2px solid rgba(185, 140, 51, 0.55);
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(242, 223, 174, 0.34), rgba(242, 223, 174, 0) 58%),
+    linear-gradient(165deg, #fffdf6 0%, #faf0d2 64%, #f4e4ba 118%);
+  background-size: 160% 160%, 220% 220%;
+  box-shadow:
+    inset 0 3px 0 0 rgba(185, 140, 51, 0.58),
+    inset 0 0 0 1px rgba(242, 223, 174, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -20px 34px rgba(207, 161, 74, 0.08),
+    0 22px 46px rgba(120, 84, 0, 0.16),
+    0 8px 20px rgba(11, 27, 63, 0.10),
+    0 0 24px rgba(224, 185, 92, 0.14);
+}
+html[data-mode="light"] .pick-card,
+html[data-mode="light"] .lesson-blur {
+  box-shadow:
+    inset 0 3px 0 0 rgba(185, 140, 51, 0.58),
+    inset 0 0 0 1px rgba(242, 223, 174, 0.55),
+    inset 0 -20px 34px rgba(207, 161, 74, 0.08),
+    0 0 0 2px rgba(224, 185, 92, 0.30),
+    0 0 20px rgba(224, 185, 92, 0.24),
+    0 0 38px rgba(90, 180, 165, 0.11),
+    0 22px 46px rgba(120, 84, 0, 0.16);
+}
+.pick-card:hover, .pick-card:focus-visible {
+  border-color: rgba(238, 217, 164, 0.8);
+  box-shadow:
+    inset 0 3px 0 0 rgba(207, 161, 74, 0.6),
+    0 0 0 2px rgba(224, 185, 92, 0.42),
+    0 0 26px rgba(224, 185, 92, 0.30),
+    0 0 44px rgba(90, 200, 185, 0.13),
+    0 24px 50px rgba(3, 8, 20, 0.44);
+}
+
+/* Dashboard surface boxes join the calmer frame. */
+.bg-\[var\(--surface\)\], .bg-\[var\(--surface2\)\] {
+  border: 1.5px solid rgba(207, 161, 74, 0.34);
+  box-shadow:
+    inset 0 2px 0 0 rgba(207, 161, 74, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 14px 32px rgba(3, 8, 20, 0.30),
+    0 0 16px rgba(224, 185, 92, 0.07);
+}
+html[data-mode="light"] .bg-\[var\(--surface\)\],
+html[data-mode="light"] .bg-\[var\(--surface2\)\] {
+  border-color: rgba(185, 140, 51, 0.36);
+  box-shadow:
+    inset 0 2px 0 0 rgba(185, 140, 51, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 14px 32px rgba(120, 84, 0, 0.12),
+    0 0 16px rgba(224, 185, 92, 0.10);
+}
+
+/* Gold buttons: muted champagne, soft halo, navy label kept. */
+.btn-gold {
+  background: linear-gradient(115deg, #c79a3d 0%, #e3bc62 28%, #f4e2b0 50%, #ecd08a 66%, #d9a83c 86%, #c79a3d 100%);
+  background-size: 180% 180%;
+  border: 1.5px solid rgba(244, 226, 176, 0.85);
+  box-shadow:
+    0 0 0 2px rgba(224, 185, 92, 0.22),
+    0 4px 10px rgba(120, 84, 0, 0.28),
+    0 12px 28px rgba(217, 168, 60, 0.32),
+    0 0 20px rgba(224, 185, 92, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -3px 7px rgba(146, 100, 30, 0.42);
+}
+.btn-gold:hover {
+  filter: brightness(1.04);
+  box-shadow:
+    0 0 0 2px rgba(224, 185, 92, 0.28),
+    0 5px 12px rgba(120, 84, 0, 0.30),
+    0 14px 32px rgba(217, 168, 60, 0.38),
+    0 0 24px rgba(224, 185, 92, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -3px 7px rgba(146, 100, 30, 0.42);
+}
+@media (hover: hover) {
+  button:not(:disabled):hover { filter: brightness(1.04); }
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible,
+summary:focus-visible, [role="tab"]:focus-visible {
+  outline: 2px solid rgba(207, 161, 74, 0.75);
+  box-shadow: 0 0 0 4px rgba(224, 185, 92, 0.16), 0 0 14px rgba(224, 185, 92, 0.2);
+}
+input:focus, select:focus, textarea:focus {
+  border-color: rgba(207, 161, 74, 0.7) !important;
+  box-shadow: 0 0 0 3px rgba(224, 185, 92, 0.18), 0 0 16px rgba(224, 185, 92, 0.2), inset 0 2px 8px rgba(3, 8, 20, 0.12);
+}
+.digit-box {
+  border: 2px solid rgba(207, 161, 74, 0.52);
+  box-shadow:
+    inset 0 2px 0 0 rgba(207, 161, 74, 0.45),
+    inset 0 2px 10px rgba(3, 8, 20, 0.18),
+    0 8px 20px rgba(3, 8, 20, 0.26),
+    0 0 12px rgba(224, 185, 92, 0.14);
+}
+.digit-box.digit-filled {
+  background: linear-gradient(160deg, rgba(242, 223, 174, 0.3), rgba(224, 185, 92, 0.12));
+  border-color: rgba(207, 161, 74, 0.75);
+}
+
+/* Icon tiles, chips and pills: bezel kept, glow eased. */
+.icon-3d, .brain-tile, .pick-ic {
+  border: 2px solid rgba(238, 217, 164, 0.7);
+  box-shadow:
+    0 0 0 2px rgba(224, 185, 92, 0.26),
+    0 12px 28px rgba(10, 20, 70, 0.4),
+    0 0 20px rgba(110, 185, 235, 0.26),
+    0 0 14px rgba(224, 185, 92, 0.2),
+    inset 0 2px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -12px 22px rgba(10, 10, 60, 0.34);
+}
+.pick-ic {
+  filter: drop-shadow(0 7px 12px rgba(10, 20, 70, 0.38)) drop-shadow(0 0 8px rgba(224, 185, 92, 0.28));
+}
+.pill-v, .check-pill {
+  border: 1.5px solid rgba(207, 161, 74, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 10px 24px rgba(3, 8, 20, 0.32),
+    0 0 13px rgba(224, 185, 92, 0.13);
+}
+html[data-mode="light"] .pill-v, html[data-mode="light"] .check-pill {
+  background: linear-gradient(165deg, #fffdf6, #faf0d2);
+  border-color: rgba(185, 140, 51, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 10px 24px rgba(120, 84, 0, 0.14),
+    0 0 13px rgba(224, 185, 92, 0.16);
+}
+
+/* Brand plaque and the buttons/chips beside it: same royal leaf
+   shapes, calmer gold. */
+.brand-plaque {
+  border: 2px solid rgba(207, 161, 74, 0.62);
+  background:
+    radial-gradient(120% 130% at 15% 0%, rgba(242, 223, 174, 0.18), rgba(242, 223, 174, 0) 55%),
+    linear-gradient(155deg, #234a70 0%, #0a1836 72%, #1c3d5c 130%);
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 223, 174, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -14px 24px rgba(3, 8, 20, 0.3),
+    0 0 0 3px rgba(224, 185, 92, 0.12),
+    0 14px 30px rgba(3, 8, 20, 0.44),
+    0 0 20px rgba(224, 185, 92, 0.2);
+}
+html[data-mode="light"] .brand-plaque {
+  border-color: rgba(185, 140, 51, 0.65);
+  background:
+    radial-gradient(120% 130% at 15% 0%, rgba(242, 223, 174, 0.42), rgba(242, 223, 174, 0) 58%),
+    linear-gradient(160deg, #fffdf6 0%, #faf0d2 62%, #f2e0b2 128%);
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 223, 174, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -14px 24px rgba(207, 161, 74, 0.11),
+    0 0 0 3px rgba(224, 185, 92, 0.14),
+    0 14px 30px rgba(120, 84, 0, 0.19),
+    0 0 20px rgba(224, 185, 92, 0.24);
+}
+.brand-plaque::before {
+  background: linear-gradient(140deg, #f2dfae 0%, #e0b95c 55%, #c79a3d 100%);
+  border-color: rgba(250, 240, 210, 0.9);
+  box-shadow: 0 3px 9px rgba(120, 84, 0, 0.34), 0 0 10px rgba(224, 185, 92, 0.4);
+}
+.brand-rule {
+  background: linear-gradient(90deg, transparent, #cfa14a 18%, #f2dfae 50%, #cfa14a 82%, transparent);
+  box-shadow: 0 1px 5px rgba(224, 185, 92, 0.32);
+}
+.brand-title {
+  background: linear-gradient(100deg, #f2dfae 0%, #e0b95c 40%, #f7ecc9 56%, #cfa14a 80%, #f2dfae 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 4px rgba(224, 185, 92, 0.26));
+}
+html[data-mode="light"] .brand-title {
+  background: linear-gradient(100deg, #0b1b3f 0%, #9a741f 46%, #b98c33 64%, #0b1b3f 108%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 4px rgba(180, 140, 50, 0.22));
+}
+.brand-jewel {
+  background: linear-gradient(145deg, #f2dfae 0%, #e0b95c 45%, #b98c33 100%);
+  filter: drop-shadow(0 7px 14px rgba(10, 20, 70, 0.42)) drop-shadow(0 0 9px rgba(224, 185, 92, 0.3));
+}
+.royal-btn {
+  border: 2px solid rgba(207, 161, 74, 0.6);
+  background:
+    radial-gradient(120% 140% at 85% 0%, rgba(242, 223, 174, 0.2), rgba(242, 223, 174, 0) 55%),
+    linear-gradient(155deg, #234a70 0%, #0a1836 75%, #1c3d5c 135%);
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 223, 174, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -10px 18px rgba(3, 8, 20, 0.28),
+    0 0 0 2.5px rgba(224, 185, 92, 0.11),
+    0 10px 22px rgba(3, 8, 20, 0.4),
+    0 0 15px rgba(224, 185, 92, 0.18);
+}
+html[data-mode="light"] .royal-btn {
+  border-color: rgba(185, 140, 51, 0.62);
+  background:
+    radial-gradient(120% 140% at 85% 0%, rgba(242, 223, 174, 0.46), rgba(242, 223, 174, 0) 58%),
+    linear-gradient(160deg, #fffdf6 0%, #faf0d2 64%, #f2e0b2 132%);
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 223, 174, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -10px 18px rgba(207, 161, 74, 0.1),
+    0 0 0 2.5px rgba(224, 185, 92, 0.13),
+    0 10px 22px rgba(120, 84, 0, 0.18),
+    0 0 15px rgba(224, 185, 92, 0.22);
+}
+.royal-btn:hover { filter: brightness(1.04); }
+.royal-btn:focus-visible { outline-color: rgba(207, 161, 74, 0.75); }
+.royal-medal {
+  border-color: rgba(224, 185, 92, 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 7px rgba(10, 20, 70, 0.4), 0 0 7px rgba(224, 185, 92, 0.3);
+}
+.royal-chip {
+  border: 1.5px solid rgba(207, 161, 74, 0.56);
+  background:
+    radial-gradient(120% 140% at 85% 0%, rgba(242, 223, 174, 0.17), rgba(242, 223, 174, 0) 55%),
+    linear-gradient(155deg, #234a70 0%, #0a1836 78%, #1c3d5c 135%);
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 223, 174, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0 0 2px rgba(224, 185, 92, 0.09),
+    0 9px 19px rgba(3, 8, 20, 0.38),
+    0 0 13px rgba(224, 185, 92, 0.16);
+}
+html[data-mode="light"] .royal-chip {
+  border-color: rgba(185, 140, 51, 0.58);
+  background:
+    radial-gradient(120% 140% at 85% 0%, rgba(242, 223, 174, 0.44), rgba(242, 223, 174, 0) 58%),
+    linear-gradient(160deg, #fffdf6 0%, #faf0d2 66%, #f2e0b2 132%);
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 223, 174, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 0 0 2px rgba(224, 185, 92, 0.11),
+    0 9px 19px rgba(120, 84, 0, 0.17),
+    0 0 13px rgba(224, 185, 92, 0.2);
+}
+
+/* Progress, rules and the top thread, all quieter. */
+.lux-bar { box-shadow: 0 0 11px rgba(224, 185, 92, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.52); }
+hr { height: 1.5px; opacity: 0.5; }
+html::before {
+  height: 3px;
+  box-shadow: 0 1px 9px rgba(224, 185, 92, 0.4);
+}
+tbody tr:hover { background-color: rgba(224, 185, 92, 0.05); }
+
+/* ————————————————————————————————————————————————————————————————
+   BUTTON REDESIGN — SHAPE, NOT COLOR (Mai, 2026-12-13 — «عاوزه
+   اغير التصميم بتاع الزراير مش اللون»): every button on every
+   interface leaves the plain pill / rounded-rectangle behind for
+   one recognisable platform shape — the royal leaf plaque: two
+   sweeping curved corners on one diagonal, two near-sharp cut
+   corners on the other, a double frame (outer gold border + inner
+   hairline), a slim foil strip along the top edge, a bevelled
+   lower edge, a gentle lift on hover and a pressed-in feel on
+   tap. Colors are exactly the calmed ones from the pass above —
+   each button keeps its own fill and label color; only the
+   design/shape changes. Framed cards that happen to be buttons
+   (pick cards, glass panels, lesson boxes) and the brand-adjacent
+   royal buttons keep their own plaque design, sharpened to match.
+   VISUAL ONLY — labels, order, wiring and behaviour untouched.
+   ———————————————————————————————————————————————————————————————— */
+
+/* The leaf shape itself on every button (plain text buttons get
+   the silhouette too; it only shows once they carry a fill). */
+button[class]:not(.pick-card):not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur),
+[role="button"], summary {
+  border-radius: 20px 6px 20px 6px;
+}
+
+/* Filled / outlined buttons: double frame, top foil strip, bevel. */
+button[class*="bg-"]:not(.btn-gold):not(.royal-btn):not(.pick-card):not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur),
+button[class*="border-"]:not(.btn-gold):not(.royal-btn):not(.pick-card):not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur) {
+  border: 1.5px solid rgba(207, 161, 74, 0.5);
+  box-shadow:
+    inset 0 3px 0 0 rgba(207, 161, 74, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 -8px 14px rgba(3, 8, 20, 0.14),
+    0 10px 24px rgba(3, 8, 20, 0.26),
+    0 0 14px rgba(224, 185, 92, 0.10);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, opacity 0.22s ease;
+}
+html[data-mode="light"] button[class*="bg-"]:not(.btn-gold):not(.royal-btn):not(.pick-card):not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur),
+html[data-mode="light"] button[class*="border-"]:not(.btn-gold):not(.royal-btn):not(.pick-card):not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur) {
+  border-color: rgba(185, 140, 51, 0.52);
+  box-shadow:
+    inset 0 3px 0 0 rgba(185, 140, 51, 0.48),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 -8px 14px rgba(185, 140, 51, 0.10),
+    0 10px 24px rgba(120, 84, 0, 0.16),
+    0 0 14px rgba(224, 185, 92, 0.12);
+}
+/* Lift on hover, press-in on tap — the button feels carved. */
+button[class*="bg-"]:not(.btn-gold):not(.royal-btn):not(.pick-card):not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur):not(:disabled):hover,
+button[class*="border-"]:not(.btn-gold):not(.royal-btn):not(.pick-card):not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur):not(:disabled):hover {
+  transform: translateY(-2px);
+  border-color: rgba(224, 185, 92, 0.8);
+  box-shadow:
+    inset 0 3px 0 0 rgba(224, 185, 92, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    inset 0 -8px 14px rgba(3, 8, 20, 0.12),
+    0 16px 32px rgba(3, 8, 20, 0.32),
+    0 0 20px rgba(224, 185, 92, 0.18);
+}
+button[class*="bg-"]:not(.btn-gold):not(.royal-btn):not(.pick-card):not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur):not(:disabled):active,
+button[class*="border-"]:not(.btn-gold):not(.royal-btn):not(.pick-card):not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur):not(:disabled):active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 3px 0 0 rgba(207, 161, 74, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    inset 0 6px 14px rgba(3, 8, 20, 0.18),
+    0 5px 14px rgba(3, 8, 20, 0.24);
+}
+
+/* Primary gold buttons wear the same leaf plaque, mirrored
+   diagonal like the brand buttons, with the double frame. */
+button.btn-gold {
+  border-radius: 6px 20px 6px 20px;
+  box-shadow:
+    inset 0 3px 0 0 rgba(255, 248, 226, 0.75),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 -10px 16px rgba(146, 100, 30, 0.30),
+    0 0 0 2px rgba(224, 185, 92, 0.22),
+    0 12px 28px rgba(217, 168, 60, 0.32),
+    0 0 20px rgba(224, 185, 92, 0.20);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+button.btn-gold:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 3px 0 0 rgba(255, 248, 226, 0.85),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 -10px 16px rgba(146, 100, 30, 0.28),
+    0 0 0 2px rgba(224, 185, 92, 0.3),
+    0 16px 34px rgba(217, 168, 60, 0.38),
+    0 0 26px rgba(224, 185, 92, 0.26);
+}
+button.btn-gold:not(:disabled):active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 3px 0 0 rgba(255, 248, 226, 0.6),
+    inset 0 6px 14px rgba(146, 100, 30, 0.28),
+    0 0 0 2px rgba(224, 185, 92, 0.2),
+    0 6px 16px rgba(217, 168, 60, 0.3);
+}
+
+/* Brand-adjacent royal buttons: the leaf cut sharpened so the
+   shape change is unmistakable next to «مدرّسك الذكي». */
+.royal-btn { border-radius: 26px 4px 26px 4px; }
+.royal-chip { border-radius: 20px 4px 20px 4px; }
+.brand-plaque { border-radius: 4px 32px 4px 32px; }
+
+@media (prefers-reduced-motion: reduce) {
+  button[class*="bg-"]:not(:disabled):hover,
+  button[class*="border-"]:not(:disabled):hover,
+  button.btn-gold:not(:disabled):hover,
+  button[class*="bg-"]:not(:disabled):active,
+  button[class*="border-"]:not(:disabled):active,
+  button.btn-gold:not(:disabled):active { transform: none; }
+}
+
+/* ————————————————————————————————————————————————————————————————
+   BUTTON SHAPE, MADE UNMISTAKABLE + GOLD CALMED FURTHER (Mai,
+   2026-12-13 — «واللون الذهبي اللى في المنصه مش اوفر كد هديه
+   شويه», and the button redesign must read as a DESIGN change):
+   the leaf cut deepens on every button — including the entry
+   role cards, the «داكن» toggle and the «مدرّسك الذكي» plaque —
+   and each button gains a clearly visible inner frame line set
+   in from its edge (negative-offset outline following the leaf
+   silhouette) plus a small diamond stud on the role cards, so
+   the new design is obvious at a glance. At the same time the
+   platform gold steps down again from bright yellow-gold to a
+   quiet champagne-bronze: paler button gradient, softer frames,
+   weaker halos. Shape and calm only — fills' hues, labels,
+   order, wiring and behaviour untouched; navy kept; statistics
+   boxes keep their own colored outer halo.
+   ———————————————————————————————————————————————————————————————— */
+
+/* Quieter champagne-bronze gold tokens. */
+:root {
+  --accent: #cfa85e;
+  --gold: #dcb96a;
+  --amber: #d3a856;
+  --border: rgba(220, 185, 106, 0.24);
+  --foil: linear-gradient(115deg, #a37f36 0%, #c9a45c 24%, #eedcae 44%, #d9ba76 60%, #b28c44 80%, #e8d29e 100%);
+  --foil-soft: rgba(217, 186, 118, 0.32);
+  --dot-2: rgba(220, 185, 106, 0.3);
+  --grid-line: rgba(220, 185, 106, 0.11);
+}
+html[data-mode="light"] {
+  --accent: #c39a4a;
+  --gold: #8f6a1f;
+  --amber: #8f6a1f;
+  --dot-2: rgba(143, 106, 31, 0.42);
+  --grid-line: rgba(160, 130, 70, 0.13);
+}
+
+/* Deeper leaf cut on every button shape. */
+button[class]:not(.pick-card):not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur),
+[role="button"], summary {
+  border-radius: 28px 4px 28px 4px;
+}
+button.btn-gold { border-radius: 4px 28px 4px 28px; }
+.royal-btn { border-radius: 32px 4px 32px 4px; }
+.royal-chip { border-radius: 24px 4px 24px 4px; }
+.brand-plaque { border-radius: 4px 40px 4px 40px; }
+.pick-card { border-radius: 44px 12px 44px 12px; }
+.lesson-blur { border-radius: 36px 10px 36px 10px; }
+
+/* The visible inner frame line, set in from the edge and
+   following the leaf silhouette — the signature of the new
+   button design. */
+button[class*="bg-"]:not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur),
+button[class*="border-"]:not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur),
+button.btn-gold, .royal-btn, .pick-card {
+  outline: 1.5px solid rgba(201, 164, 92, 0.55);
+  outline-offset: -7px;
+}
+html[data-mode="light"] button[class*="bg-"]:not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur),
+html[data-mode="light"] button[class*="border-"]:not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur),
+html[data-mode="light"] button.btn-gold,
+html[data-mode="light"] .royal-btn,
+html[data-mode="light"] .pick-card {
+  outline-color: rgba(163, 127, 54, 0.5);
+}
+.pick-card { outline-offset: -9px; }
+.royal-btn { outline-offset: -6px; }
+/* Keyboard focus keeps its outer ring (never the inner frame). */
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible,
+summary:focus-visible, [role="tab"]:focus-visible {
+  outline: 2px solid rgba(201, 164, 92, 0.8);
+  outline-offset: 2px;
+}
+
+/* Diamond stud on each role card's cut corner. */
+.pick-card::before {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  color: #17335f;
+  background: linear-gradient(140deg, #eedcae 0%, #d9ba76 55%, #b28c44 100%);
+  border: 1.5px solid rgba(250, 240, 210, 0.9);
+  border-radius: 6px 2px 6px 2px;
+  transform: rotate(45deg);
+  box-shadow: 0 4px 10px rgba(120, 84, 0, 0.3);
+  pointer-events: none;
+}
+
+/* Gold buttons: paler champagne, halo eased again. */
+button.btn-gold {
+  background: linear-gradient(115deg, #c9a45c 0%, #dec084 28%, #f0dfb2 50%, #e6cf96 66%, #cfa85e 86%, #c9a45c 100%);
+  background-size: 180% 180%;
+  border-color: rgba(240, 223, 178, 0.8);
+  box-shadow:
+    inset 0 3px 0 0 rgba(255, 248, 226, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    inset 0 -10px 16px rgba(146, 110, 50, 0.24),
+    0 0 0 2px rgba(217, 186, 118, 0.16),
+    0 10px 24px rgba(201, 164, 92, 0.26),
+    0 0 14px rgba(217, 186, 118, 0.14);
+}
+button.btn-gold:not(:disabled):hover {
+  box-shadow:
+    inset 0 3px 0 0 rgba(255, 248, 226, 0.75),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.36),
+    inset 0 -10px 16px rgba(146, 110, 50, 0.22),
+    0 0 0 2px rgba(217, 186, 118, 0.22),
+    0 14px 30px rgba(201, 164, 92, 0.3),
+    0 0 18px rgba(217, 186, 118, 0.18);
+}
+
+/* Frames and halos across the plaques step down with the gold. */
+.glass, .panel-v, .neon-glass, .pick-card, .lesson-blur {
+  border-color: rgba(201, 164, 92, 0.42);
+  box-shadow:
+    inset 0 3px 0 0 rgba(201, 164, 92, 0.42),
+    inset 0 0 0 1px rgba(238, 220, 174, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -20px 34px rgba(3, 8, 20, 0.14),
+    0 20px 44px rgba(3, 8, 20, 0.42),
+    0 7px 18px rgba(3, 8, 20, 0.3),
+    0 0 18px rgba(217, 186, 118, 0.07);
+}
+.pick-card, .lesson-blur {
+  box-shadow:
+    inset 0 3px 0 0 rgba(201, 164, 92, 0.42),
+    inset 0 0 0 1px rgba(238, 220, 174, 0.22),
+    inset 0 -20px 34px rgba(3, 8, 20, 0.14),
+    0 0 0 2px rgba(217, 186, 118, 0.18),
+    0 0 16px rgba(217, 186, 118, 0.14),
+    0 0 30px rgba(90, 200, 185, 0.08),
+    0 20px 44px rgba(3, 8, 20, 0.42);
+}
+html[data-mode="light"] .glass,
+html[data-mode="light"] .panel-v,
+html[data-mode="light"] .neon-glass,
+html[data-mode="light"] .pick-card,
+html[data-mode="light"] .lesson-blur {
+  border-color: rgba(163, 127, 54, 0.44);
+  box-shadow:
+    inset 0 3px 0 0 rgba(163, 127, 54, 0.44),
+    inset 0 0 0 1px rgba(238, 220, 174, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -20px 34px rgba(201, 164, 92, 0.07),
+    0 20px 42px rgba(120, 84, 0, 0.14),
+    0 7px 18px rgba(11, 27, 63, 0.09),
+    0 0 18px rgba(217, 186, 118, 0.1);
+}
+html[data-mode="light"] .pick-card,
+html[data-mode="light"] .lesson-blur {
+  box-shadow:
+    inset 0 3px 0 0 rgba(163, 127, 54, 0.44),
+    inset 0 0 0 1px rgba(238, 220, 174, 0.45),
+    inset 0 -20px 34px rgba(201, 164, 92, 0.07),
+    0 0 0 2px rgba(217, 186, 118, 0.2),
+    0 0 16px rgba(217, 186, 118, 0.17),
+    0 0 30px rgba(90, 180, 165, 0.09),
+    0 20px 42px rgba(120, 84, 0, 0.14);
+}
+.brand-plaque, .royal-btn, .royal-chip {
+  border-color: rgba(201, 164, 92, 0.5);
+}
+html[data-mode="light"] .brand-plaque,
+html[data-mode="light"] .royal-btn,
+html[data-mode="light"] .royal-chip {
+  border-color: rgba(163, 127, 54, 0.52);
+}
+.brand-title {
+  background: linear-gradient(100deg, #eedcae 0%, #d9ba76 42%, #f4e8c4 58%, #c9a45c 82%, #eedcae 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 3px rgba(217, 186, 118, 0.2));
+}
+html[data-mode="light"] .brand-title {
+  background: linear-gradient(100deg, #0b1b3f 0%, #a37f36 48%, #b28c44 66%, #0b1b3f 108%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 3px rgba(163, 127, 54, 0.18));
+}
+h1 {
+  background: linear-gradient(100deg, #eedcae 0%, #d9ba76 42%, #f4e8c4 58%, #c9a45c 82%, #eedcae 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 6px rgba(217, 186, 118, 0.14));
+}
+html[data-mode="light"] h1 {
+  background: linear-gradient(100deg, #0b1b3f 0%, #2c4a7a 36%, #a37f36 64%, #b28c44 82%, #0b1b3f 106%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 5px rgba(163, 127, 54, 0.13));
+}
+html::before { box-shadow: 0 1px 7px rgba(217, 186, 118, 0.3); }
+.lux-bar { box-shadow: 0 0 8px rgba(217, 186, 118, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+
+/* ————————————————————————————————————————————————————————————————
+   DARK MODE, LIGHTENED (Mai, 2026-12-13 — «خف الألوان في الوضع
+   الداكن»): the dark look only is softened a clear step further —
+   the navy lifts from near-black to a muted slate-navy, the gold
+   fades to pale champagne, aurora orbs / grid / dots / binary rain
+   and the 3D network all dim and desaturate, frames and halos
+   quieten, and pure-white text eases to a soft ivory so nothing
+   glares. Everything is scoped to html[data-mode="dark"], so the
+   light mode is byte-for-byte untouched. Same royal leaf shapes,
+   same solid surfaces (no transparent blur), the animated
+   background still moves behind every interface, statistics boxes
+   keep their own colored outer halo (inline styles win). VISUAL
+   ONLY — no layout, text, logic, or linking changed.
+   ———————————————————————————————————————————————————————————————— */
+
+html[data-mode="dark"] {
+  --bg: #0b1626;
+  --bg2: #12233d;
+  --surface: #14263f;
+  --surface2: #1e3550;
+  --text: #edf1f7;
+  --dim: #b7c4d8;
+  --border: rgba(205, 178, 122, 0.2);
+  --bg-1: #0b1626;
+  --bg-2: #14263f;
+  --bg-3: #1e3550;
+  --accent: #c3a468;
+  --gold: #d2b87e;
+  --amber: #c8a45f;
+  --sky: #84bcd9;
+  --green: #6fc7a5;
+  --red: #e08d8d;
+  --accent-soft: rgba(195, 164, 104, 0.12);
+  --amber-soft: rgba(200, 164, 95, 0.12);
+  --red-soft: rgba(224, 141, 141, 0.11);
+  --foil: linear-gradient(115deg, #a98d52 0%, #c8ad74 24%, #e9dcba 44%, #d6bf8c 60%, #b89c60 80%, #e2d2a8 100%);
+  --foil-soft: rgba(205, 178, 122, 0.24);
+  --orb-1: rgba(214, 192, 140, 0.2);
+  --orb-2: rgba(120, 170, 215, 0.18);
+  --orb-3: rgba(208, 188, 138, 0.16);
+  --orb-4: rgba(105, 185, 165, 0.15);
+  --orb-5: rgba(150, 155, 215, 0.11);
+  --dot-1: rgba(150, 195, 230, 0.22);
+  --dot-2: rgba(205, 178, 122, 0.2);
+  --grid-line: rgba(205, 178, 122, 0.07);
+  --glass-hi: #1e3550;
+  --glass-lo: #101f36;
+  --lux-shadow: 0 18px 40px rgba(4, 10, 22, 0.38), 0 6px 16px rgba(4, 10, 22, 0.26), 0 0 16px rgba(205, 178, 122, 0.04);
+}
+
+/* Backdrop: lifted, desaturated navy; orbs/grid/network dimmer
+   but still clearly drifting behind every interface. */
+html[data-mode="dark"] body {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(233, 220, 186, 0.05), transparent 55%),
+    radial-gradient(140% 120% at 50% 115%, rgba(4, 10, 22, 0.3), transparent 60%),
+    linear-gradient(155deg, #14263f 0%, #0b1626 30%, #162a44 52%, #1e3550 78%, #17332e 100%);
+  background-size: 230% 230%, 230% 230%, 230% 230%;
+}
+html[data-mode="dark"] body::after { opacity: 0.4; }
+html[data-mode="dark"] .bg3d-canvas { filter: brightness(1.06) saturate(0.68); opacity: 0.82; }
+html[data-mode="dark"] .bin-gold { color: rgba(205, 178, 122, 0.18); }
+html[data-mode="dark"] .bin-teal { color: rgba(105, 190, 178, 0.17); }
+html[data-mode="dark"] .bin-sky { color: rgba(105, 190, 165, 0.16); }
+html[data-mode="dark"]::before {
+  background: #c3a468;
+  box-shadow: 0 1px 6px rgba(205, 178, 122, 0.2);
+}
+html[data-mode="dark"] ::selection { background: rgba(205, 178, 122, 0.26); }
+
+/* Headlines: pale champagne foil, glare gone. */
+html[data-mode="dark"] h1,
+html[data-mode="dark"] .brand-title {
+  background: linear-gradient(100deg, #e9dcba 0%, #d6bf8c 42%, #f0e6cb 58%, #c8ad74 82%, #e9dcba 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 3px rgba(205, 178, 122, 0.12));
+}
+html[data-mode="dark"] h2 { text-shadow: 0 1px 5px rgba(205, 178, 122, 0.08); }
+
+/* Royal plaques and cards: muted slate-navy fill, faint frame,
+   soft shadow, halo nearly gone. */
+html[data-mode="dark"] .glass,
+html[data-mode="dark"] .panel-v,
+html[data-mode="dark"] .neon-glass,
+html[data-mode="dark"] .pick-card,
+html[data-mode="dark"] .lesson-blur {
+  border-color: rgba(205, 178, 122, 0.3);
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(233, 220, 186, 0.07), rgba(233, 220, 186, 0) 55%),
+    linear-gradient(155deg, #1e3550 0%, #101f36 72%, #1a3049 130%);
+  background-size: 160% 160%, 220% 220%;
+  box-shadow:
+    inset 0 3px 0 0 rgba(205, 178, 122, 0.3),
+    inset 0 0 0 1px rgba(233, 220, 186, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -20px 34px rgba(4, 10, 22, 0.1),
+    0 18px 40px rgba(4, 10, 22, 0.38),
+    0 6px 16px rgba(4, 10, 22, 0.26),
+    0 0 14px rgba(205, 178, 122, 0.04);
+}
+html[data-mode="dark"] .pick-card,
+html[data-mode="dark"] .lesson-blur {
+  box-shadow:
+    inset 0 3px 0 0 rgba(205, 178, 122, 0.3),
+    inset 0 0 0 1px rgba(233, 220, 186, 0.15),
+    inset 0 -20px 34px rgba(4, 10, 22, 0.1),
+    0 0 0 2px rgba(205, 178, 122, 0.12),
+    0 0 12px rgba(205, 178, 122, 0.08),
+    0 0 22px rgba(105, 190, 178, 0.05),
+    0 18px 40px rgba(4, 10, 22, 0.38);
+}
+html[data-mode="dark"] .pick-card:hover,
+html[data-mode="dark"] .pick-card:focus-visible {
+  border-color: rgba(233, 220, 186, 0.55);
+  box-shadow:
+    inset 0 3px 0 0 rgba(205, 178, 122, 0.36),
+    0 0 0 2px rgba(205, 178, 122, 0.2),
+    0 0 18px rgba(205, 178, 122, 0.14),
+    0 0 30px rgba(105, 190, 178, 0.07),
+    0 20px 44px rgba(4, 10, 22, 0.38);
+}
+html[data-mode="dark"] .bg-\[var\(--surface\)\],
+html[data-mode="dark"] .bg-\[var\(--surface2\)\] {
+  border-color: rgba(205, 178, 122, 0.24);
+  box-shadow:
+    inset 0 2px 0 0 rgba(205, 178, 122, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    0 12px 28px rgba(4, 10, 22, 0.26),
+    0 0 10px rgba(205, 178, 122, 0.04);
+}
+
+/* Brand plaque, royal buttons/chips beside it: same leaf shapes,
+   paler gold frame on the muted navy. */
+html[data-mode="dark"] .brand-plaque,
+html[data-mode="dark"] .royal-btn,
+html[data-mode="dark"] .royal-chip {
+  border-color: rgba(205, 178, 122, 0.36);
+  background:
+    radial-gradient(120% 140% at 85% 0%, rgba(233, 220, 186, 0.11), rgba(233, 220, 186, 0) 55%),
+    linear-gradient(155deg, #1e3550 0%, #101f36 75%, #1a3049 135%);
+  box-shadow:
+    inset 0 0 0 1px rgba(233, 220, 186, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -12px 22px rgba(4, 10, 22, 0.2),
+    0 0 0 2.5px rgba(205, 178, 122, 0.07),
+    0 12px 26px rgba(4, 10, 22, 0.36),
+    0 0 12px rgba(205, 178, 122, 0.1);
+}
+html[data-mode="dark"] .brand-plaque::before {
+  background: linear-gradient(140deg, #e9dcba 0%, #d6bf8c 55%, #b89c60 100%);
+  box-shadow: 0 3px 8px rgba(90, 70, 30, 0.28), 0 0 7px rgba(205, 178, 122, 0.24);
+}
+html[data-mode="dark"] .brand-rule {
+  background: linear-gradient(90deg, transparent, #c8ad74 18%, #e9dcba 50%, #c8ad74 82%, transparent);
+  box-shadow: 0 1px 4px rgba(205, 178, 122, 0.2);
+}
+html[data-mode="dark"] .brand-jewel {
+  background: linear-gradient(145deg, #e9dcba 0%, #d6bf8c 45%, #b89c60 100%);
+  filter: drop-shadow(0 6px 12px rgba(8, 16, 50, 0.36)) drop-shadow(0 0 6px rgba(205, 178, 122, 0.18));
+}
+html[data-mode="dark"] .royal-medal {
+  border-color: rgba(205, 178, 122, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 7px rgba(8, 16, 50, 0.34), 0 0 5px rgba(205, 178, 122, 0.18);
+}
+
+/* Gold buttons: pale champagne, halo eased, navy label kept. */
+html[data-mode="dark"] button.btn-gold {
+  background: linear-gradient(115deg, #c8ad74 0%, #ddc896 28%, #eee0bc 50%, #e4d2a4 66%, #cdb27a 86%, #c8ad74 100%);
+  background-size: 180% 180%;
+  border-color: rgba(238, 224, 188, 0.66);
+  box-shadow:
+    inset 0 3px 0 0 rgba(255, 250, 235, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    inset 0 -10px 16px rgba(120, 95, 50, 0.18),
+    0 0 0 2px rgba(205, 178, 122, 0.1),
+    0 8px 20px rgba(180, 152, 96, 0.18),
+    0 0 10px rgba(205, 178, 122, 0.08);
+}
+html[data-mode="dark"] button.btn-gold:not(:disabled):hover {
+  filter: brightness(1.03);
+  box-shadow:
+    inset 0 3px 0 0 rgba(255, 250, 235, 0.64),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    inset 0 -10px 16px rgba(120, 95, 50, 0.16),
+    0 0 0 2px rgba(205, 178, 122, 0.15),
+    0 12px 26px rgba(180, 152, 96, 0.22),
+    0 0 14px rgba(205, 178, 122, 0.12);
+}
+
+/* Every other button: inner frame line and foil strip fade with
+   the gold; the leaf design itself is unchanged. */
+html[data-mode="dark"] button[class*="bg-"]:not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur),
+html[data-mode="dark"] button[class*="border-"]:not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur),
+html[data-mode="dark"] button.btn-gold,
+html[data-mode="dark"] .royal-btn,
+html[data-mode="dark"] .pick-card {
+  outline-color: rgba(205, 178, 122, 0.36);
+}
+html[data-mode="dark"] button[class*="bg-"]:not(.btn-gold):not(.royal-btn):not(.pick-card):not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur),
+html[data-mode="dark"] button[class*="border-"]:not(.btn-gold):not(.royal-btn):not(.pick-card):not(.glass):not(.panel-v):not(.neon-glass):not(.lesson-blur) {
+  border-color: rgba(205, 178, 122, 0.34);
+  box-shadow:
+    inset 0 3px 0 0 rgba(205, 178, 122, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 -8px 14px rgba(4, 10, 22, 0.1),
+    0 8px 20px rgba(4, 10, 22, 0.22),
+    0 0 10px rgba(205, 178, 122, 0.06);
+}
+html[data-mode="dark"] button:focus-visible,
+html[data-mode="dark"] a:focus-visible,
+html[data-mode="dark"] [role="button"]:focus-visible,
+html[data-mode="dark"] summary:focus-visible,
+html[data-mode="dark"] [role="tab"]:focus-visible {
+  outline-color: rgba(205, 178, 122, 0.62);
+  box-shadow: 0 0 0 4px rgba(205, 178, 122, 0.11), 0 0 10px rgba(205, 178, 122, 0.13);
+}
+html[data-mode="dark"] input:focus,
+html[data-mode="dark"] select:focus,
+html[data-mode="dark"] textarea:focus {
+  border-color: rgba(205, 178, 122, 0.52) !important;
+  box-shadow: 0 0 0 3px rgba(205, 178, 122, 0.12), 0 0 12px rgba(205, 178, 122, 0.13), inset 0 2px 8px rgba(4, 10, 22, 0.1);
+}
+html[data-mode="dark"] .digit-box {
+  border-color: rgba(205, 178, 122, 0.38);
+  box-shadow:
+    inset 0 2px 0 0 rgba(205, 178, 122, 0.32),
+    inset 0 2px 10px rgba(4, 10, 22, 0.14),
+    0 7px 18px rgba(4, 10, 22, 0.22),
+    0 0 9px rgba(205, 178, 122, 0.09);
+}
+
+/* Icon tiles, pills, diamond stud, progress: saturation and glow
+   stepped down with everything else. */
+html[data-mode="dark"] .icon-3d,
+html[data-mode="dark"] .brain-tile {
+  background: linear-gradient(140deg, #6ea8c9 0%, #46539a 100%);
+  border-color: rgba(233, 220, 186, 0.52);
+  box-shadow:
+    0 0 0 2px rgba(205, 178, 122, 0.16),
+    0 10px 24px rgba(8, 16, 50, 0.34),
+    0 0 14px rgba(120, 175, 220, 0.16),
+    0 0 10px rgba(205, 178, 122, 0.12),
+    inset 0 2px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -12px 22px rgba(8, 10, 45, 0.28);
+}
+html[data-mode="dark"] .pick-ic {
+  border-color: rgba(233, 220, 186, 0.52);
+  filter: drop-shadow(0 6px 10px rgba(8, 16, 50, 0.32)) drop-shadow(0 0 6px rgba(205, 178, 122, 0.17));
+}
+html[data-mode="dark"] .pick-card::before {
+  background: linear-gradient(140deg, #e9dcba 0%, #d6bf8c 55%, #b89c60 100%);
+  box-shadow: 0 4px 9px rgba(90, 70, 30, 0.24);
+}
+html[data-mode="dark"] .pill-v,
+html[data-mode="dark"] .check-pill {
+  border-color: rgba(205, 178, 122, 0.34);
+  color: #e6ecf5;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 8px 20px rgba(4, 10, 22, 0.28),
+    0 0 9px rgba(205, 178, 122, 0.08);
+}
+html[data-mode="dark"] .lux-bar { box-shadow: 0 0 6px rgba(205, 178, 122, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.42); }
+html[data-mode="dark"] tbody tr:hover { background-color: rgba(205, 178, 122, 0.04); }
+
+/* Role / grade / track cards must ALWAYS receive the tap (Mai,
+   2026-12-13 — «لما بضغط على أزرار الواجهة الرئيسية مبتفتحش»):
+   they sit above every decorative layer, accept pointer events
+   explicitly, respond on the first touch with no double-tap zoom
+   delay, and no longer shift under the finger/cursor on hover —
+   a moving target can cancel the click between press and release. */
+.pick-card {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-mode="light"] .pick-card:hover, html[data-mode="dark"] .pick-card:hover,
+html[data-mode="light"] .pick-card:focus-visible, html[data-mode="dark"] .pick-card:focus-visible {
+  transform: none;
+}
+.pick-card:active { transform: none; }
+
+/* ————————————————————————————————————————————————————————————————
+   ROYAL DESIGN RESTORED + BRAND BUTTONS FANCIER STILL (Mai,
+   2026-12-13 — «رجع شكل المنصه قبل اخر تعديل دلوقتى بشكل الازرار
+   مدرسك الذكى والزراير اللى جنبها تبقى افخم من كده»): the calm
+   two-hue redesign layer was removed wholesale, so the platform
+   wears its previous luxurious royal look again (double gold
+   frames, leaf shapes, foil lettering, octagonal jewels, glowing
+   halos, animated backdrop). On top of that restored look, the
+   «مدرّسك الذكي» nameplate and the buttons/chips beside it go one
+   step fancier than before: a deeper leaf cut, a triple gold
+   frame (outer border + inner frame line + halo rings), a bigger
+   glowing crown diamond with a matching stud beneath, an animated
+   foil sheen travelling across the name, and a brighter sapphire
+   jewel in a thicker gold bezel. The role-button tap fix above is
+   kept exactly as is — nothing here moves a button under the
+   finger. VISUAL ONLY.
+   ———————————————————————————————————————————————————————————————— */
+
+.brand-plaque {
+  border-radius: 4px 44px 4px 44px;
+  border: 2.5px solid rgba(224, 185, 92, 0.95);
+  outline: 1.5px solid rgba(238, 220, 174, 0.55);
+  outline-offset: -7px;
+  padding: 0.65rem 1.35rem 0.75rem;
+  background:
+    radial-gradient(120% 140% at 12% 0%, rgba(238, 220, 174, 0.30), rgba(238, 220, 174, 0) 55%),
+    radial-gradient(90% 120% at 95% 110%, rgba(120, 180, 220, 0.20), rgba(120, 180, 220, 0) 60%),
+    linear-gradient(155deg, #28507c 0%, #0a1836 68%, #1c3d5c 130%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -16px 26px rgba(3, 8, 20, 0.38),
+    0 0 0 3px rgba(224, 185, 92, 0.22),
+    0 0 0 5px rgba(224, 185, 92, 0.08),
+    0 18px 38px rgba(3, 8, 20, 0.55),
+    0 0 38px rgba(224, 185, 92, 0.42);
+}
+html[data-mode="light"] .brand-plaque {
+  border-color: rgba(185, 140, 51, 0.95);
+  outline-color: rgba(185, 140, 51, 0.45);
+  background:
+    radial-gradient(120% 140% at 12% 0%, rgba(255, 248, 220, 0.85), rgba(255, 248, 220, 0) 58%),
+    radial-gradient(90% 120% at 95% 110%, rgba(224, 185, 92, 0.35), rgba(224, 185, 92, 0) 62%),
+    linear-gradient(160deg, #fffdf4 0%, #faf0d2 58%, #f0d896 128%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -16px 26px rgba(185, 140, 51, 0.18),
+    0 0 0 3px rgba(224, 185, 92, 0.26),
+    0 0 0 5px rgba(224, 185, 92, 0.10),
+    0 18px 38px rgba(120, 84, 0, 0.30),
+    0 0 38px rgba(224, 185, 92, 0.48);
+}
+/* Bigger crown diamond on top, matching stud beneath. */
+.brand-plaque::before {
+  top: -13px;
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  border-width: 2px;
+  border-radius: 6px 2px 6px 2px;
+  background: linear-gradient(140deg, #fff3cf 0%, #e8c96a 48%, #b98c33 100%);
+  box-shadow: 0 5px 14px rgba(120, 84, 0, 0.5), 0 0 20px rgba(224, 185, 92, 0.75);
+}
+.brand-plaque::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  border-radius: 3px 1px 3px 1px;
+  background: linear-gradient(140deg, #fff3cf 0%, #e8c96a 50%, #b98c33 100%);
+  border: 1.5px solid rgba(255, 244, 200, 0.95);
+  box-shadow: 0 3px 9px rgba(120, 84, 0, 0.45), 0 0 12px rgba(224, 185, 92, 0.6);
+  pointer-events: none;
+}
+/* Animated foil sheen travelling across the name. */
+.brand-title {
+  background: linear-gradient(100deg, #eedcae 0%, #d9ba76 30%, #fff8e2 50%, #c9a45c 70%, #eedcae 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 5px rgba(224, 185, 92, 0.5));
+  animation: brandFoil 6s ease-in-out infinite alternate;
+}
+html[data-mode="light"] .brand-title {
+  background: linear-gradient(100deg, #0b1b3f 0%, #8a5a00 34%, #e8c96a 52%, #8a5a00 70%, #0b1b3f 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 5px rgba(185, 140, 51, 0.4));
+}
+@keyframes brandFoil {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+.brand-rule {
+  height: 2.5px;
+  background: linear-gradient(90deg, transparent, #c9a45c 16%, #fff3cf 50%, #c9a45c 84%, transparent);
+  box-shadow: 0 1px 9px rgba(224, 185, 92, 0.65);
+}
+/* Thicker gold bezel, brighter sapphire, stronger glow. */
+.brand-jewel {
+  padding: 3.5px;
+  background: linear-gradient(145deg, #fff3cf 0%, #e8c96a 42%, #a87400 100%);
+  filter: drop-shadow(0 9px 18px rgba(10, 20, 70, 0.55)) drop-shadow(0 0 18px rgba(224, 185, 92, 0.65));
+}
+.brand-jewel-in {
+  background:
+    radial-gradient(90% 90% at 25% 10%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(145deg, #6fd3ff 0%, #2b5ea8 52%, #3a3f9e 100%);
+}
+/* The buttons/chips beside the nameplate: same triple frame and
+   deeper leaf, glow on hover — never a positional shift. */
+.royal-btn, .royal-chip {
+  border-radius: 36px 4px 36px 4px;
+  border: 2.5px solid rgba(224, 185, 92, 0.9);
+  outline: 1.5px solid rgba(238, 220, 174, 0.5);
+  outline-offset: -6px;
+  background:
+    radial-gradient(120% 150% at 85% 0%, rgba(238, 220, 174, 0.28), rgba(238, 220, 174, 0) 55%),
+    linear-gradient(155deg, #28507c 0%, #0a1836 72%, #1c3d5c 135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -12px 20px rgba(3, 8, 20, 0.34),
+    0 0 0 2.5px rgba(224, 185, 92, 0.18),
+    0 12px 26px rgba(3, 8, 20, 0.5),
+    0 0 24px rgba(224, 185, 92, 0.34);
+}
+html[data-mode="light"] .royal-btn, html[data-mode="light"] .royal-chip {
+  border-color: rgba(185, 140, 51, 0.92);
+  outline-color: rgba(185, 140, 51, 0.42);
+  background:
+    radial-gradient(120% 150% at 85% 0%, rgba(255, 248, 220, 0.9), rgba(255, 248, 220, 0) 58%),
+    linear-gradient(160deg, #fffdf4 0%, #faf0d2 62%, #f0d896 132%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -12px 20px rgba(185, 140, 51, 0.16),
+    0 0 0 2.5px rgba(224, 185, 92, 0.22),
+    0 12px 26px rgba(120, 84, 0, 0.26),
+    0 0 24px rgba(224, 185, 92, 0.4);
+}
+.royal-btn:hover {
+  filter: brightness(1.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -12px 20px rgba(3, 8, 20, 0.3),
+    0 0 0 2.5px rgba(224, 185, 92, 0.3),
+    0 14px 30px rgba(3, 8, 20, 0.5),
+    0 0 34px rgba(224, 185, 92, 0.55);
+}
+.royal-medal {
+  border: 2px solid rgba(224, 185, 92, 0.95);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 9px rgba(10, 20, 70, 0.45), 0 0 12px rgba(224, 185, 92, 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-title { animation: none; }
+}
+
+/* ————————————————————————————————————————————————————————————————
+   BACK TO BEFORE THE LAST TWO EDITS + BRAND BUTTONS FANCIER STILL
+   (Mai, 2026-12-13 — «رجع المنصه لشكل اللى قبل آخر تعديلين بالزراير
+   مدرسك الذكى والزراير اللى جنبها تبقى افخم من كده»): the two
+   layers that followed the restored royal look above — the
+   «نفس اللى في الصوره» navy picture layer and the fancier-buttons
+   layer after it — were removed wholesale, so the platform wears
+   exactly the shape it had before them again (cream/gold royal
+   light face by default, double gold frames, leaf shapes, foil
+   lettering, octagonal jewels, animated backdrop, four role cards
+   in a row with the brand plaque inside the entry panel). On top
+   of that restored shape, ONLY the «مدرّسك الذكي» nameplate and
+   the buttons/chips beside it go one step fancier than they were
+   in that shape: a deeper leaf cut, a quadruple gold frame (thick
+   outer border + inner frame line + two halo rings), a larger
+   glowing crown diamond with a matching larger stud beneath, a
+   thicker jewel bezel, and octagonal sapphire medallions on the
+   neighbouring buttons. Nothing moves under the finger — hover
+   is glow and sheen only, so every tap still lands first time.
+   VISUAL ONLY — no layout order, text, logic, or linking changed.
+   ———————————————————————————————————————————————————————————————— */
+
+/* The nameplate: deeper leaf, quadruple gold frame, richer fill. */
+.brand-plaque {
+  border-radius: 4px 54px 4px 54px;
+  border: 3px solid rgba(224, 185, 92, 0.98);
+  outline: 1.5px solid rgba(238, 220, 174, 0.65);
+  outline-offset: -8px;
+  padding: 0.75rem 1.55rem 0.85rem;
+  background:
+    radial-gradient(120% 140% at 12% 0%, rgba(238, 220, 174, 0.38), rgba(238, 220, 174, 0) 55%),
+    radial-gradient(90% 120% at 95% 110%, rgba(120, 180, 220, 0.26), rgba(120, 180, 220, 0) 60%),
+    linear-gradient(155deg, #2c578a 0%, #0a1836 68%, #1c3d5c 130%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -18px 30px rgba(3, 8, 20, 0.42),
+    0 0 0 4px rgba(224, 185, 92, 0.24),
+    0 0 0 7px rgba(224, 185, 92, 0.09),
+    0 20px 42px rgba(3, 8, 20, 0.58),
+    0 0 46px rgba(224, 185, 92, 0.5);
+}
+html[data-mode="light"] .brand-plaque {
+  border-color: rgba(185, 140, 51, 0.98);
+  outline-color: rgba(185, 140, 51, 0.55);
+  background:
+    radial-gradient(120% 140% at 12% 0%, rgba(255, 248, 220, 0.92), rgba(255, 248, 220, 0) 58%),
+    radial-gradient(90% 120% at 95% 110%, rgba(224, 185, 92, 0.42), rgba(224, 185, 92, 0) 62%),
+    linear-gradient(160deg, #fffdf4 0%, #faf0d2 58%, #eeda9c 128%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -18px 30px rgba(185, 140, 51, 0.2),
+    0 0 0 4px rgba(224, 185, 92, 0.3),
+    0 0 0 7px rgba(224, 185, 92, 0.11),
+    0 20px 42px rgba(120, 84, 0, 0.34),
+    0 0 46px rgba(224, 185, 92, 0.55);
+}
+/* Larger crown diamond on top, larger matching stud beneath. */
+.brand-plaque::before {
+  top: -16px;
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+  border-width: 2.5px;
+  border-radius: 8px 2px 8px 2px;
+  background: linear-gradient(140deg, #fff8e2 0%, #e8c96a 48%, #b98c33 100%);
+  box-shadow: 0 6px 16px rgba(120, 84, 0, 0.55), 0 0 26px rgba(224, 185, 92, 0.85);
+}
+.brand-plaque::after {
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px 1px 4px 1px;
+  border-width: 2px;
+  box-shadow: 0 4px 11px rgba(120, 84, 0, 0.5), 0 0 16px rgba(224, 185, 92, 0.7);
+}
+/* Foil rule under the name, a touch grander. */
+.brand-rule {
+  height: 3px;
+  box-shadow: 0 1px 11px rgba(224, 185, 92, 0.75);
+}
+/* Thicker gold bezel and a brighter sapphire in the jewel. */
+.brand-jewel {
+  padding: 4.5px;
+  background: linear-gradient(145deg, #fff8e2 0%, #e8c96a 42%, #a87400 100%);
+  filter: drop-shadow(0 10px 20px rgba(10, 20, 70, 0.58)) drop-shadow(0 0 22px rgba(224, 185, 92, 0.75));
+}
+.brand-jewel-in {
+  background:
+    radial-gradient(90% 90% at 25% 10%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(145deg, #7fdcff 0%, #2b5ea8 52%, #3a3f9e 100%);
+}
+/* The buttons/chips beside the nameplate: deeper leaf, quadruple
+   frame to match, glow-and-sheen hover — never a positional shift. */
+.royal-btn, .royal-chip {
+  border-radius: 44px 4px 44px 4px;
+  border: 3px solid rgba(224, 185, 92, 0.95);
+  outline: 1.5px solid rgba(238, 220, 174, 0.58);
+  outline-offset: -7px;
+  padding: 0.58rem 1.15rem;
+  background:
+    radial-gradient(120% 150% at 85% 0%, rgba(238, 220, 174, 0.34), rgba(238, 220, 174, 0) 55%),
+    linear-gradient(155deg, #2c578a 0%, #0a1836 72%, #1c3d5c 135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -14px 22px rgba(3, 8, 20, 0.38),
+    0 0 0 3.5px rgba(224, 185, 92, 0.2),
+    0 0 0 6px rgba(224, 185, 92, 0.07),
+    0 14px 30px rgba(3, 8, 20, 0.54),
+    0 0 30px rgba(224, 185, 92, 0.42);
+}
+html[data-mode="light"] .royal-btn, html[data-mode="light"] .royal-chip {
+  border-color: rgba(185, 140, 51, 0.96);
+  outline-color: rgba(185, 140, 51, 0.5);
+  background:
+    radial-gradient(120% 150% at 85% 0%, rgba(255, 248, 220, 0.95), rgba(255, 248, 220, 0) 58%),
+    linear-gradient(160deg, #fffdf4 0%, #faf0d2 62%, #eeda9c 132%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -14px 22px rgba(185, 140, 51, 0.18),
+    0 0 0 3.5px rgba(224, 185, 92, 0.26),
+    0 0 0 6px rgba(224, 185, 92, 0.09),
+    0 14px 30px rgba(120, 84, 0, 0.3),
+    0 0 30px rgba(224, 185, 92, 0.48);
+}
+.royal-btn:hover, .royal-btn:active {
+  transform: none;
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -14px 22px rgba(3, 8, 20, 0.34),
+    0 0 0 3.5px rgba(224, 185, 92, 0.34),
+    0 0 0 6px rgba(224, 185, 92, 0.12),
+    0 16px 34px rgba(3, 8, 20, 0.54),
+    0 0 42px rgba(224, 185, 92, 0.62);
+}
+.royal-btn:focus-visible {
+  outline: 2.5px solid rgba(224, 185, 92, 0.95);
+  outline-offset: 3px;
+}
+/* Octagonal sapphire medallion on each neighbouring button, cut
+   like the brand jewel with a gold inner frame and halo. */
+.royal-medal {
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  background:
+    radial-gradient(90% 90% at 30% 15%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(145deg, #7fdcff 0%, #2b5ea8 55%, #1c2f6e 100%);
+  box-shadow: inset 0 0 0 2.5px rgba(232, 201, 106, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  filter: drop-shadow(0 4px 9px rgba(10, 20, 70, 0.5)) drop-shadow(0 0 10px rgba(224, 185, 92, 0.6));
+}
+@media (prefers-reduced-motion: reduce) {
+  .royal-btn { transition: none; }
+  .royal-btn::after { display: none; }
+}
+
+/* Robot guide + name burst (Mai, 2026-12-13 — «عاوزه الروبوت يتحرك
+   حركه واضحه ويروح يشاور علي مكان التسجيل، وساعتها اسم المنصه
+   ينفجر ينور فجاءه ويظهر»): one shared 9s loop. The robot clearly
+   travels from its spot toward the registration panel (up toward it
+   on phones, where the panel sits above; sideways toward it on wide
+   screens, where the panel is beside it), holds there pointing with
+   the «سجّل من هنا» bubble, and at that exact moment the platform
+   name bursts alight — a sudden scale pop with a gold flash, glow
+   and radiating sparks — then everything settles and repeats.
+   Decoration only; pointer-events and layout are untouched. */
+.robot-guide { animation: robotGuideY 9s ease-in-out infinite; will-change: transform; }
+@keyframes robotGuideY {
+  0%, 14% { transform: translateY(0); }
+  24% { transform: translateY(-16px) rotate(-3deg); }
+  36%, 68% { transform: translateY(-34px) rotate(0deg); }
+  46%, 58% { transform: translateY(-38px); }
+  84%, 100% { transform: translateY(0); }
+}
+@media (min-width: 1024px) {
+  .robot-guide { animation-name: robotGuideX; }
+  @keyframes robotGuideX {
+    0%, 14% { transform: translate(0, 0); }
+    24% { transform: translate(38px, -14px) rotate(-3deg); }
+    36%, 68% { transform: translate(76px, -6px) rotate(0deg); }
+    46%, 58% { transform: translate(82px, -12px); }
+    84%, 100% { transform: translate(0, 0); }
+  }
+}
+/* Robot legs (Mai, 2026-12-13): two legs that WALK — swinging in
+   opposite stride — while the robot travels to the registration
+   panel (14%–36% of the guide loop) and while it travels back
+   (68%–84%), and stand planted still at the end while it points
+   at the registration (36%–68%). Hip pivots in SVG user units. */
+.robot-leg { transform-box: view-box; will-change: transform; }
+.robot-leg-l { transform-origin: 100px 218px; animation: robotLegL 9s ease-in-out infinite; }
+.robot-leg-r { transform-origin: 140px 218px; animation: robotLegR 9s ease-in-out infinite; }
+@keyframes robotLegL {
+  0%, 14% { transform: rotate(0deg); }
+  19% { transform: rotate(17deg); }
+  24% { transform: rotate(-17deg); }
+  29% { transform: rotate(17deg); }
+  34%, 68% { transform: rotate(0deg); }
+  72% { transform: rotate(-17deg); }
+  77% { transform: rotate(17deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+@keyframes robotLegR {
+  0%, 14% { transform: rotate(0deg); }
+  19% { transform: rotate(-17deg); }
+  24% { transform: rotate(17deg); }
+  29% { transform: rotate(-17deg); }
+  34%, 68% { transform: rotate(0deg); }
+  72% { transform: rotate(17deg); }
+  77% { transform: rotate(-17deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+/* Bubble synced to the same 9s loop: appears once the robot arrives
+   at the panel and points, leaves as it travels back. */
+.robot-bubble { animation: robotBubble9 9s ease-in-out infinite; }
+@keyframes robotBubble9 {
+  0%, 34% { opacity: 0; transform: translateX(-50%) translateY(7px) scale(0.88); }
+  40% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.06); }
+  44%, 66% { opacity: 1; transform: translateX(-50%) translateY(-2px) scale(1); }
+  74%, 100% { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.92); }
+}
+/* Pointing arm: a clearer, bigger nudge while guiding. */
+.robot-point-arm { animation-duration: 1.1s; }
+@keyframes robotPoint {
+  0%, 100% { transform: rotate(-104deg); }
+  50% { transform: rotate(-92deg); }
+}
+/* The name burst: rests slightly muted, then — as the robot points
+   (36% of the loop) — explodes alight: sudden pop, white-gold flash,
+   wide glow, spark ring, settling bright before the next cycle. */
+.brand-burst {
+  position: relative;
+  display: inline-block;
+  transform-origin: center;
+  unicode-bidi: isolate;
+  animation: brandBurst 9s ease-in-out infinite;
+  will-change: transform, filter, opacity;
+}
+.brand-burst::after {
+  content: "✦ ✧ ✦";
+  position: absolute;
+  inset-inline: 0;
+  top: -0.9em;
+  text-align: center;
+  font-size: 0.55em;
+  letter-spacing: 0.6em;
+  color: var(--gold);
+  opacity: 0;
+  pointer-events: none;
+  animation: brandSparks 9s ease-out infinite;
+}
+@keyframes brandBurst {
+  0%, 34% { opacity: 0.55; transform: scale(0.97); filter: brightness(0.85); }
+  38% { opacity: 1; transform: scale(1.16); filter: brightness(1.7) drop-shadow(0 0 18px rgba(245,158,11,0.95)) drop-shadow(0 0 46px rgba(245,158,11,0.55)); }
+  43% { transform: scale(1.05); filter: brightness(1.3) drop-shadow(0 0 12px rgba(245,158,11,0.75)); }
+  50%, 82% { opacity: 1; transform: scale(1); filter: brightness(1.06) drop-shadow(0 0 8px rgba(245,158,11,0.4)); }
+  94%, 100% { opacity: 0.55; transform: scale(0.97); filter: brightness(0.85); }
+}
+@keyframes brandSparks {
+  0%, 35% { opacity: 0; transform: translateY(6px) scale(0.6); }
+  39% { opacity: 1; transform: translateY(-4px) scale(1.25); }
+  48%, 100% { opacity: 0; transform: translateY(-14px) scale(1.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .robot-guide, .robot-bubble, .brand-burst, .brand-burst::after, .robot-leg-l, .robot-leg-r { animation: none; }
+  .brand-burst { opacity: 1; transform: none; filter: none; }
+  .robot-bubble { opacity: 1; }
+}
+
+/* Hero headline fix (Mai, 2026-12-13 — «أكاديمية ICT مكررة هنا»):
+   the global h1 gradient background-clip:text painted the bursting
+   name a second time in its untransformed place, so it appeared
+   duplicated/overlapping. This headline carries plain colors
+   instead — name in gold, rest in text color — one copy only. */
+h1.hero-title {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--text);
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+  text-shadow: none;
+}
+h1.hero-title .brand-burst { color: var(--gold); -webkit-text-fill-color: var(--gold); }
+h1.hero-title span { -webkit-text-fill-color: currentColor; }
+/* Specificity fix: html[data-mode] h1 gradient rules outranked
+   h1.hero-title, keeping the duplicate. This wins in both modes. */
+html[data-mode="light"] h1.hero-title,
+html[data-mode="dark"] h1.hero-title {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--text) !important;
+  -webkit-text-fill-color: currentColor !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+/* Clear headline spacing (Mai, 2026-12-13 — «الكلام يبقى واضح مش
+   مشقلب»): generous line-height so the bursting name line never
+   touches the line under it. */
+h1.hero-title { line-height: 1.55 !important; }
+h1.hero-title .brand-burst { margin-bottom: 0.12em; }

@@ -1,0 +1,1 @@
+ALTER TABLE teachers ADD COLUMN telegram_linked INTEGER NOT NULL DEFAULT 0;

@@ -1,0 +1,17 @@
+CREATE TABLE subpart_checks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  student_id INTEGER NOT NULL,
+  unit_id INTEGER NOT NULL,
+  lesson_idx INTEGER NOT NULL DEFAULT 1,
+  sub_idx INTEGER NOT NULL DEFAULT 1,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  passed INTEGER NOT NULL DEFAULT 0,
+  stage TEXT NOT NULL DEFAULT 'ask',
+  current_q_id INTEGER NOT NULL DEFAULT 0,
+  used_ids TEXT NOT NULL DEFAULT '[]',
+  explain_count INTEGER NOT NULL DEFAULT 0,
+  used_approaches TEXT NOT NULL DEFAULT '[]',
+  updated_at INTEGER NOT NULL DEFAULT 0
+);
+--> statement-breakpoint
+ALTER TABLE end_quizzes ADD COLUMN sub_idx INTEGER NOT NULL DEFAULT 1;

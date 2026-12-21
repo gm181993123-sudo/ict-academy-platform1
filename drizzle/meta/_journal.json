@@ -1,0 +1,223 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796318854572,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796318854572,
+      "tag": "0002_platform_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796318854572,
+      "tag": "0003_approvals_activity_and_exam_levels",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796324349713,
+      "tag": "0004_v2_tracks_exams_events_challenges_gates",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796326330802,
+      "tag": "0005_v3_codes_settings_otp_diagnostics_rubrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796331437878,
+      "tag": "0006_teachers_and_parent_child_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796333416406,
+      "tag": "0007_registration_requests_parent_approval",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796493248744,
+      "tag": "0008_v4_phones_and_parent_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796673030209,
+      "tag": "0009_student_lesson_notes",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1796677454860,
+      "tag": "0010_student_telegram_linked_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796752427411,
+      "tag": "0011_student_projects_portfolio",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796843399044,
+      "tag": "0012_part_comprehension_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1796843579498,
+      "tag": "0013_session_plans",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1796843742786,
+      "tag": "0014_bank_homework_tasks",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1796843958778,
+      "tag": "0015_pre_new_part_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1796851306163,
+      "tag": "0016_end_quizzes_and_explanation_variety",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1796857779400,
+      "tag": "0017_start_order_foundation_and_part_summary_cycle",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1796923003324,
+      "tag": "0018_agent_homework_generated_questions",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1797007790013,
+      "tag": "0019_lesson_bound_student_projects",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1797008845382,
+      "tag": "0020_lesson_project_activity_kind",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1797082149959,
+      "tag": "0021_speech_audio_cache_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1797085129944,
+      "tag": "0022_session_plan_one_lesson",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1797086917385,
+      "tag": "0023_lesson_subparts_and_gate_exam",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1797096825264,
+      "tag": "0024_video_lesson_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1797097266914,
+      "tag": "0025_video_duration_seconds",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1797097442050,
+      "tag": "0026_teacher_explanation_content",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "6",
+      "when": 1797102716842,
+      "tag": "0027_teacher_content_track",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "6",
+      "when": 1797191930539,
+      "tag": "0028_teacher_telegram_linked_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "6",
+      "when": 1797367657885,
+      "tag": "0029_video_track_and_end_quiz_wrong_count",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "6",
+      "when": 1797455311136,
+      "tag": "0030_student_subscription_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "6",
+      "when": 1797455601545,
+      "tag": "0031_activate_vodafone_cash_wallet",
+      "breakpoints": true
+    }
+  ]
+}
