@@ -3,14 +3,8 @@ import path from 'path';
 export default {
   resolve: {
     alias: [
-      {
-        find: /^@hatch\/.*/,
-        replacement: 'data:text/javascript,export default {}; export const useSpace = () => ({}); export const useField = () => [null, () => {}]; export const SpaceProvider = ({children}) => children;'
-      },
-      {
-        find: /^@space\/.*/,
-        replacement: 'data:text/javascript,export default {};'
-      }
+      { find: /^@hatch\/.*/, replacement: path.resolve(__dirname, 'src/mock-sdk.js') },
+      { find: /^@space\/.*/, replacement: path.resolve(__dirname, 'src/mock-sdk.js') }
     ]
   }
 };
