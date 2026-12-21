@@ -1,9 +1,12 @@
+import { QueryClient } from '@tanstack/react-query';
+
 const handler = {
   get: () => () => Promise.resolve({ data: null, ok: true })
 };
 const dummyProxy = new Proxy(() => null, handler);
 
 export default dummyProxy;
+export const spaceQueryClient = new QueryClient();
 export const createActionClient = () => dummyProxy;
 export const createClient = () => dummyProxy;
 export const useSpace = () => ({});
